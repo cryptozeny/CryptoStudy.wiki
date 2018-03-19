@@ -15,7 +15,7 @@
 	Xcode 및 Homebrew 이해가 있어야함 https://github.com/bitcoin/bitcoin/blob/master/doc/build-osx.md
 
 	리눅스: 
-	빌드와 컴파일에 대한 이해가 있어야함
+	빌드와 컴파일에 대한 이해가 있어야함 https://github.com/cryptozeny/bitcoin/blob/master/doc/build-unix-korean.md
 
 # 커리큘럼
 1. 빌드환경 갖추기 및 컴파일 해보기
