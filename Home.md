@@ -7,9 +7,15 @@
 # 요구사항
 1. 프로그래밍 경험자: 무경험자도 가능하긴 하지만 아마도 개발환경 갖추다 나가떨어질 가능성 높음.
 2. 개발환경 보유자: 
-	윈도우 Windows Subsystem for Linux 이해가 있어야함 https://github.com/bitcoin/bitcoin/blob/master/doc/build-windows.md
-	맥킨토시 Xcode 및 Homebrew 이해가 있어야함 https://github.com/bitcoin/bitcoin/blob/master/doc/build-osx.md
-	리눅스 빌드와 컴파일에 대한 이해가 있어야함
+
+	윈도우:
+	Windows Subsystem for Linux 이해가 있어야함 https://github.com/bitcoin/bitcoin/blob/master/doc/build-windows.md
+
+	맥킨토시: 
+	Xcode 및 Homebrew 이해가 있어야함 https://github.com/bitcoin/bitcoin/blob/master/doc/build-osx.md
+
+	리눅스: 
+	빌드와 컴파일에 대한 이해가 있어야함
 
 # 커리큘럼
 1. 빌드환경 갖추기 및 컴파일 해보기
