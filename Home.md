@@ -67,3 +67,4 @@ ICO 로 호구들 등쳐먹기! ERC20 코인을 만들어보자!
 # 커리큘럼 8 : 
 
 POS 코인을 복붙해 본다. 써니킹 Peercoin
+https://peercoin.net/assets/paper/peercoin-paper-kr.pdf
