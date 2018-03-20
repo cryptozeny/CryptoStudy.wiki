@@ -43,17 +43,27 @@
 NICEHASH 채굴 먹튀를 예방하자! 난이도 조절 알고리즘을 변경해 보자!
 
 1. Diff Retarget every 2016 blocks 의 문제점
-2. KGW, DGW, DigiShield 는 무엇이 다른가?
+http://gall.dcinside.com/mgallery/board/view/?id=blockchain&no=951&page=2&search_pos=&s_type=search_all&s_keyword=%EC%A0%9C%EB%8B%88%EA%B3%B5%EC%A3%BC
+2. KGW, DGW, DigiShield 는 무엇이 다른가? 
+http://gall.dcinside.com/mgallery/board/view/?id=blockchain&no=987&page=1&search_pos=&s_type=search_all&s_keyword=kgw
 3. 난이도 조절 알고리즘을 바꿔치기 해보자
 
 # 커리큘럼 4 : 
 
-검은돈 세탁 스터디! 다크코인을 만들어보자!
+떡락방지, 마스터노드를 추가하여 매도물량을 줄여 떡락을 막아보자! 
 
 # 커리큘럼 5 : 
 
-나도 비탈릭! 이더리움을 복붙해 본다
+검은돈 세탁 스터디! 다크코인을 만들어보자!
 
 # 커리큘럼 6 : 
 
+나도 비탈릭! 이더리움을 복붙해 본다
+
+# 커리큘럼 7 : 
+
 ICO 로 호구들 등쳐먹기! ERC20 코인을 만들어보자!
+
+# 커리큘럼 8 : 
+
+POS 코인을 복붙해 본다. 써니킹 Peercoin
