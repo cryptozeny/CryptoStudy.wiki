@@ -36,15 +36,15 @@
 1. 채굴 알고리즘의 이해
 2. Lyra2rev2 의 특징과 Scrypt 알고리즘과 어떻게 다른가?
 3. SHA-256 알고리즘을 Lyra2rev2 으로 바꿔치기
-4. 채굴 테스트
+4. 채굴 테스트 및 ASIC 저항 테스트 
 
 # 커리큘럼 3 : 
 
-NICEHASH 채굴 먹튀를 예방하자! 난이도 조절 알고리즘을 변경해 보자!
+NICEHASH 채굴자 먹튀를 예방하자! 난이도 조절 알고리즘을 변경해 보자!
 
 1. Diff Retarget every 2016 blocks 의 문제점
 http://gall.dcinside.com/mgallery/board/view/?id=blockchain&no=951&page=2&search_pos=&s_type=search_all&s_keyword=%EC%A0%9C%EB%8B%88%EA%B3%B5%EC%A3%BC
-2. KGW, DGW, DigiShield 는 무엇이 다른가? 
+2. KGW, DGW, DigiShield 는 각각 무엇이 다른가? 
 http://gall.dcinside.com/mgallery/board/view/?id=blockchain&no=987&page=1&search_pos=&s_type=search_all&s_keyword=kgw
 3. 난이도 조절 알고리즘을 바꿔치기 해보자
 
