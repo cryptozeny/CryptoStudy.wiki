@@ -9,13 +9,13 @@
 2. **프로그래밍 경험자**: 무경험자는 힘들것 같다. 아마도 개발환경 갖추다 나가떨어질 가능성 높음.
 3. **개발환경 보유자**: 
 
-	윈도우:
-	Windows Subsystem for Linux 이해가 있어야함 https://github.com/bitcoin/bitcoin/blob/master/doc/build-windows.md
+	윈도우: (한글화 완료)
+	Windows Subsystem for Linux 이해가 있어야함 https://github.com/cryptozeny/CopyCoinStudy/blob/master/build-windows-korean.md
 
-	맥킨토시: 
+	맥킨토시: (누가좀...)
 	Xcode 및 Homebrew 이해가 있어야함 https://github.com/bitcoin/bitcoin/blob/master/doc/build-osx.md
 
-	리눅스: 
+	리눅스: (한글과 90%)
 	빌드와 컴파일에 대한 이해가 있어야함 https://github.com/cryptozeny/bitcoin/blob/master/doc/build-unix-korean.md
 
 # 커리큘럼 1 : 찰리
