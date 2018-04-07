@@ -1,4 +1,8 @@
-## 비트코인/라이트코인 환경설치 종합
+## 비트코인/라이트코인 환경설치 간략히
+
+자세한 내용은 이곳을 참고:
+
+https://github.com/cryptozeny/CopyCoinStudy/blob/master/build-unix-%ED%95%9C%EA%B5%AD%EC%96%B4%EB%B2%88%EC%97%AD.md
 
 #### 비트코인 저장소를 추가. 이유는 libdb4.8-dev libdb4.8++-dev 두 개를 설치하기 위함이다.
 
