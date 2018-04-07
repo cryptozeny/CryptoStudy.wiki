@@ -9,4 +9,7 @@
 
 ```$ sudo apt-get install software-properties-common libdb4.8-dev libdb4.8++-dev build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-all-dev libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev```
 
-그냥 이렇게 하면 됨
+#### 소스 빌드
+**-j4** 옵션은 쿼드코어 옵션. 코어가 12개면 -j12 로 한다.
+
+```$ ./autogen.sh && ./configure && make -j4```
