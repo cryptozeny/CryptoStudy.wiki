@@ -24,22 +24,26 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ub
 
 유저생성:
 
-`# adduser 크립토제니`
+`# adduser HONDA_MIO`
 
 유저변경(슈퍼유저):
 
-`# usermod -aG sudo 크립토제니`
+`# usermod -aG sudo HONDA_MIO`
 
 사용자변경:
 
-`# su - 크립토제니`
+`# su - HONDA_MIO`
 
 권한 테스트:
 
-`크립토제니$ sudo ls -la /root`
+`HONDA_MIO$ sudo ls -la /root`
 
 # connect
 
 접속방법: 호스트네임으로 바로 접속은 안된다. 
 
-$ ssh 크립토제니@아이피주소 
+$ ssh HONDA_MIO@아이피주소 
+
+로그인하면 다음과 같다.
+
+ANZU_FUTABA@HONDA_MIO:~$
