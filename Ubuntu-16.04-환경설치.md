@@ -2,8 +2,7 @@
 
 #### 비트코인 저장소를 추가. 이유는 libdb4.8-dev libdb4.8++-dev 두 개를 설치하기 위함이다.
 
-```$ sudo add-apt-repository ppa:bitcoin/bitcoin```
-```$ sudo apt-get update```
+`$ sudo add-apt-repository ppa:bitcoin/bitcoin && sudo apt-get update`
 
 #### 나머지 모두 설치
 
