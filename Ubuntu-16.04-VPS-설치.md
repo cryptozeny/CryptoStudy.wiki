@@ -1,0 +1,45 @@
+# locale
+locale: Cannot set LC_ALL to default locale: No such file or directory
+
+https://www.digitalocean.com/community/questions/language-problem-on-ubuntu-14-04
+
+해결방법
+
+`# export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale`
+
+# change hostname
+https://www.vultr.com/docs/how-to-change-your-hostname-on-ubuntu
+
+호스트네임 변경:
+
+`# hostnamectl set-hostname FUTABA_ANZU`
+
+호스트네임 확인:
+
+`# hostname`
+
+
+# add sudo user
+https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ubuntu-quickstart
+
+유저생성:
+
+`# adduser 크립토제니`
+
+유저변경(슈퍼유저):
+
+`# usermod -aG sudo 크립토제니`
+
+사용자변경:
+
+`# su - 크립토제니`
+
+권한 테스트:
+
+`크립토제니$ sudo ls -la /root`
+
+# connect
+
+접속방법: 호스트네임으로 바로 접속은 안된다. 
+
+$ ssh 크립토제니@아이피주소 
