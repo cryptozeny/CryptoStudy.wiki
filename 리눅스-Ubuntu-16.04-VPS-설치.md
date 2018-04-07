@@ -44,6 +44,6 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ub
 
 $ ssh HONDA_MIO@아이피주소 
 
-로그인하면 다음과 같다.
+로그인하면 다음과 같다. 사용자 이름은 혼다미오, 컴퓨터이름은 안즈후타바.
 
-ANZU_FUTABA@HONDA_MIO:~$
+HONDA_MIO@ANZU_FUTABA:~$
