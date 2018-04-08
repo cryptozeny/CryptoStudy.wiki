@@ -8,7 +8,7 @@ http://wiki.friendlyarm.com/wiki/index.php/NanoPi_Fire3
 
 반드시 64비트 이미지를 사용한다. 필자가 사용한 이미지는 이것
 
-s5p6818-friendly-core-xenial-4.4-arm64-20180324.img.zip
+`s5p6818-friendly-core-xenial-4.4-arm64-20180324.img.zip`
 
 ## 접속
 
