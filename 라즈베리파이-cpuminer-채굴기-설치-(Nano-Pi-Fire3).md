@@ -33,7 +33,7 @@ s5p6818-friendly-core-xenial-4.4-arm64-20180324.img.zip
 
 `$ sudo apt-get install unattended-upgrades`
 
-`$ sudo unattended-upgrades -d`
+`$ sudo unattended-upgrades -d` (오래걸린다 10분 정도)
 
 ### 설정
 
@@ -41,12 +41,71 @@ s5p6818-friendly-core-xenial-4.4-arm64-20180324.img.zip
 
 #### 설정에서 바꿀것
 
-Hostname: 기본이 NanoPiFire3 인데 마음에 드는걸로 바꾼다. 호스트네임을 바꾼 후로는 ip 주소 대신에 다음과 같이 ssh 접속이 가능하다. 물론 로컬네트워크에서만 가능.
+**Hostname**: 기본이 NanoPiFire3 인데 마음에 드는걸로 바꾼다. 호스트네임을 바꾼 후로는 ip 주소 대신에 다음과 같이 ssh 접속이 가능하다. 물론 로컬네트워크에서만 가능.
 
-$ ssh pi@바꾼호스트네임
+`$ ssh pi@바꾼호스트네임`
 
-Password: 안바꿔도 무방하지만 보안을 위해
+**Password**: 안바꿔도 무방하지만 보안을 위해
 
-Change Timezone: 안바꾸면 채굴할때 시간이 안맞게 나온다.
+**Change Timezone**: 안바꾸면 채굴할때 시간이 안맞게 나온다.
 
+### 로케일문제
 
+다음과 같은 경고가 발생한다. 에러는 아니고 단순 알림이니 안심하자.
+
+> perl: warning: Setting locale failed.
+> perl: warning: Please check that your locale settings:
+> 	LANGUAGE = (unset),
+> 	LC_ALL = (unset),
+> 	LC_TIME = "ko_KR.UTF-8",
+> 	LC_MONETARY = "ko_KR.UTF-8",
+> 	LC_ADDRESS = "ko_KR.UTF-8",
+> 	LC_TELEPHONE = "ko_KR.UTF-8",
+> 	LC_NAME = "ko_KR.UTF-8",
+> 	LC_MEASUREMENT = "ko_KR.UTF-8",
+> 	LC_IDENTIFICATION = "ko_KR.UTF-8",
+> 	LC_NUMERIC = "ko_KR.UTF-8",
+> 	LC_PAPER = "ko_KR.UTF-8",
+> 	LANG = "en_US.UTF-8"
+>     are supported and installed on your system.
+> perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+
+다음과 같이 해결한다.
+
+`$ sudo su`
+
+`# export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale`
+
+`# exit`
+
+재부팅 한다.
+
+### cpuminer 다운로드
+
+#### 홈폴더로 이동
+
+`$ cd`
+
+#### 소스 다운로드
+
+`$ git clone https://github.com/macchky/cpuminer.git`
+
+#### 디펜던시 설치
+
+`$ sudo apt-get install build-essential libcurl4-openssl-dev`
+
+`$ suto apt-get install automake`
+
+#### 빌드
+
+cpuminer폴더로 이동
+
+`$ cd cpuminer`
+
+컴파일
+
+`$ ./autogen.sh && ./nomacro.pl && ./configure CFLAGS="-O3" && make`
+
+실행
+
+`$ ./minerd`
