@@ -109,3 +109,15 @@ cpuminer폴더로 이동
 실행
 
 `$ ./minerd`
+
+#### SD CARD 복사하기
+
+채굴기가 여러대일경우 sd카드를 복사하여 쉽게 복제가 가능하다. 번호: 일반적으로 b = sdb
+
+SD카드를 이미지로 복사하기 (SD >> IMG)
+
+`$ sudo dd bs=4M if=/dev/sd번호 | gzip > 채굴기SD카드.img.gz`
+
+복사된 이미지를 SD카드로 복제 (IMG >> SD)
+
+`$ gunzip --stdout 채굴기SD카드.img.gz | sudo dd bs=4M of=/dev/sd번호`
