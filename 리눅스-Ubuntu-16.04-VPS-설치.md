@@ -46,7 +46,7 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ub
 
 한번에:
 
-`usermod -aG sudo HONDA_MIO && su - HONDA_MIO && sudo ls -la /root`
+`adduser HONDA_MIO && usermod -aG sudo HONDA_MIO && su - HONDA_MIO`
 
 ***
 
