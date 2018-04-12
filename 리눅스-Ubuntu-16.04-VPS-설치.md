@@ -7,6 +7,8 @@ https://www.digitalocean.com/community/questions/language-problem-on-ubuntu-14-0
 
 `# export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale`
 
+***
+
 # change hostname
 https://www.vultr.com/docs/how-to-change-your-hostname-on-ubuntu
 
@@ -18,6 +20,10 @@ https://www.vultr.com/docs/how-to-change-your-hostname-on-ubuntu
 
 `# hostname`
 
+한번에:
+`hostnamectl set-hostname FUTABA_ANZU && hostname`
+
+***
 
 # add sudo user
 https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ubuntu-quickstart
@@ -37,6 +43,12 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ub
 권한 테스트:
 
 `HONDA_MIO$ sudo ls -la /root`
+
+한번에:
+
+`usermod -aG sudo HONDA_MIO && su - HONDA_MIO && sudo ls -la /root`
+
+***
 
 # connect
 
