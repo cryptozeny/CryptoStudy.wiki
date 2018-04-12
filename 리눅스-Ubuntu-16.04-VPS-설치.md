@@ -24,9 +24,12 @@ https://www.vultr.com/docs/how-to-change-your-hostname-on-ubuntu
 `hostnamectl set-hostname FUTABA_ANZU && hostname`
 
 호스트네임 추가변경:
+
 `$ cat /etc/hosts`
-`127.0.0.1	localhost`
-`127.0.1.1	_**guest**_`
+
+  `127.0.0.1	  localhost`
+
+  `127.0.1.1	  guest`
 
 이 guest를 바꾼 호스트네임으로 바꾼다. 안바꾸면 경고가 자꾸 뜬다.
 
