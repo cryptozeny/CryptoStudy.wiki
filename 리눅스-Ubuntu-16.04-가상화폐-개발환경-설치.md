@@ -17,7 +17,7 @@ https://github.com/cryptozeny/CopyCoinStudy/blob/master/build-unix-%ED%95%9C%EA%
 
 ```$ ./autogen.sh && ./configure && make -j4```
 
-만약 메모리가 모자라는 에러가 난다면 다음을 시도해보자 (참고: https://github.com/cryptozeny/CopyCoinStudy/blob/master/build-unix-%ED%95%9C%EA%B5%AD%EC%96%B4%EB%B2%88%EC%97%AD.md)
+만약 메모리가 부족해서 에러가 난다면 다음을 시도해보자
 
 `./configure CXXFLAGS="--param ggc-min-expand=1 --param ggc-min-heapsize=32768"`
 
