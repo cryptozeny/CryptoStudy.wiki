@@ -74,6 +74,8 @@ HONDA_MIO@ANZU_FUTABA:~$
 
 # AMAZON AWS 사용시 SSH Private Key (PEM) 사용법
 
+https://docs.aws.amazon.com/ko_kr/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html
+
 가입시 pem 키를 (강제로) 줄거다.
 
 `$ chmod 400 비밀열쇄.pem`
