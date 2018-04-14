@@ -16,3 +16,8 @@ https://github.com/cryptozeny/CopyCoinStudy/blob/master/build-unix-%ED%95%9C%EA%
 **-j4** 옵션은 쿼드코어 옵션. 코어가 12개면 -j12 로 한다.
 
 ```$ ./autogen.sh && ./configure && make -j4```
+
+***
+
+#### 한번에
+$ sudo add-apt-repository ppa:bitcoin/bitcoin -y && sudo apt-get update -y && sudo apt-get install -y software-properties-common libdb4.8-dev libdb4.8++-dev build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-all-dev libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev && cd bitcoin/ && ./autogen.sh && ./configure && make -j2 && make check
