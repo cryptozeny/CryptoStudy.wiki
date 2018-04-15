@@ -14,11 +14,9 @@ node.js 0.10.x 버젼은 구버젼이다. 일반적인 방법으로는 되지 �
 
 배쉬 로딩 및 컴플리션 설정
 
-`$ export NVM_DIR="$HOME/.nvm"`
-
-`[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm`
-
-`[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion`
+> `$ export NVM_DIR="$HOME/.nvm"`
+> [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+> [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 배쉬에 추가되었는지 확인
 
