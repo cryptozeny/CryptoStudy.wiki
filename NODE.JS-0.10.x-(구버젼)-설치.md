@@ -1,0 +1,59 @@
+# 설명
+
+node.js 0.10.x 버젼은 구버젼이다. 일반적인 방법으로는 되지 않고, NVM 이라는 노드 패키지 관리자를 사용한다. 그래서 NVM을 먼저 설치하고, NVM으로 NODE.JS 버젼을 선택하여 설치한다.
+
+# NVM 설치
+
+홈폴더로 이동
+
+`$ cd`
+
+설치스크립트 다운로드 및 설치
+
+`$ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.9/install.sh | bash`
+
+배쉬 로딩 및 컴플리션 설정
+
+`$ export NVM_DIR="$HOME/.nvm"`
+`[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm`
+`[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion`
+
+재부팅후 재로그인
+
+# NODE 설치
+
+설치할수 있는 버젼을 확인
+
+`$ nvm ls-remote`
+
+0.10.x 버젼을 설치
+
+`$ nvm install 0.10`
+
+설치확인
+
+`$ nvm ls`
+
+버젼확인
+
+`$ node -v`
+
+`v0.10.48`
+
+0.10.48 버젼이 설치되었다.
+
+`$npm -v`
+
+`2.15.1`
+
+npm 버젼 2.15.1 버젼이 설치되었다.
+
+# 사용하기
+
+`$ npm install` 
+
+# 참고
+
+https://github.com/creationix/nvm
+
+https://bitzeny.info/d/23-bitzeny-insight/6
