@@ -18,6 +18,12 @@ node.js 0.10.x 버젼은 구버젼이다. 일반적인 방법으로는 되지 �
 `[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm`
 `[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion`
 
+배쉬에 추가되었는지 확인
+
+$ cat ~/.bashrc
+
+마지막 3줄이 추가되었다.
+
 재부팅후 재로그인
 
 # NODE 설치
