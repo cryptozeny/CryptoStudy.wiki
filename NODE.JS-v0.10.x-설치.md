@@ -30,7 +30,7 @@ $ cat ~/.bashrc
 
 `$ nvm ls-remote`
 
-0.10.x 버젼을 설치
+v0.10.x 버젼을 설치: 정확히 말하면 `v0.10.48` 버젼이 설치된다
 
 `$ nvm install 0.10`
 
