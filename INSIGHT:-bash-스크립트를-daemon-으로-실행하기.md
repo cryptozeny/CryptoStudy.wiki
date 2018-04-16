@@ -1,3 +1,13 @@
+# 스크립트 만들기
+
+`$ cd anzucoin-node-2 $ nano startup-insight.sh`
+
+다음을 작성한다
+
+>`#!/bin/bash`  
+>`cd /home/cryptozeny/anzucoin-node-2`  
+>`../litecore-node/bin/litecore-node start`  
+
 # run bash script as daemon
 
 https://stackoverflow.com/questions/19233529/run-bash-script-as-daemon?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa
