@@ -21,7 +21,7 @@ $ chmod +x startup-insight.sh
 
 $ crontab -e
 
-다음을 작성한다
+다음을 작성한다: `sleep 10` 은 없어도 무방하지만 서버부팅이 늦을경우를 대비한 안전성 확보차원. 10초를 기다렸다 실행한다.
 
 >`@reboot         sleep 10`  
 >`@reboot         /home/cryptozeny/anzucoin-node-2/startup-insight.sh`  
