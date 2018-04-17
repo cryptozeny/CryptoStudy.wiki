@@ -76,3 +76,5 @@ https://github.com/EOSIO/Documentation/blob/master/ko-KR/TechnicalWhitePaper.md
 200자 미만의 미니 블록체인 만들기 실습 (31337@블갤 ㄱㅅㄱㅅ)
 https://medium.com/@mycoralhealth/code-your-own-blockchain-in-less-than-200-lines-of-go-e296282bcffc
 
+자바스크립트로 블록체인 만들기 (31337 ㄱㅅㄱㅅ)
+https://github.com/nambrot/blockchain-in-js
