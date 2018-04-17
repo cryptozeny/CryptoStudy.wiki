@@ -35,3 +35,9 @@ https://github.com/wownero/wownero-gui
 
 # 실행
 The executable can be found in the build/release/bin folder.
+
+# 문제발생
+
+빌드는 성공했으나 실행시 에러가 난다. 이슈로 등록해둠
+
+https://github.com/wownero/wownero/issues/4
