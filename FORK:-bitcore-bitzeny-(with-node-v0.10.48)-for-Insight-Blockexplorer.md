@@ -76,3 +76,10 @@ litecoin-0.15.1 버젼은 70015 이므로 고친다. [OK]
 뒤집기  
 `AF6F6D8612F4A8726A46E61D30DDC23AF34F50AEBBA3C08F252A6D2B41838B55`  
 
+# 제네시스블럭 연관변수 수정
+
+안즈코인   
+> genesis = CreateGenesisBlock(`1514764800`, `3033548`, `0x1e0ffff0`, 1, 50 * COIN);
+>         consensus.hashGenesisBlock = genesis.GetHash();
+>         assert(consensus.hashGenesisBlock == uint256S("`0xbd3be3716492dce0cdebf1b5d9d6e41a0d397f0fed7f8ceaf190936bb34cccab`"));
+>         assert(genesis.hashMerkleRoot == uint256S("`0x558b83412b6d2a258fc0a3bbae504ff33ac2dd301de6466a72a8f412866d6faf`"));
