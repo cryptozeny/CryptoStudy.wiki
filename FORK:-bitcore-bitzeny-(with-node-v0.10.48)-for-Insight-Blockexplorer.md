@@ -18,4 +18,13 @@ litecoin-0.15.1 버젼은 70015 이므로 고친다. [OK]
 >  `return bitzeny_yescrypt.hash(header);`  
 >`};`  
 
-이곳을 scrypt로 변경한다. ******[안됨]******
+이곳을 scrypt로 변경한다.
+
+> Block.prototype.calcHash = function calcHash() {  
+>   var header = this.getHeader();  
+>  
+>   // return bitzeny_yescrypt.hash(header);  
+>   `return util.scrypt(header);`  
+> };  
+
+일단 빌드 성공
