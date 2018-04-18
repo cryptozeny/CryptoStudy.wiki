@@ -33,3 +33,11 @@ https://stackoverflow.com/questions/19233529/run-bash-script-as-daemon?utm_mediu
 
 `$ while sleep 1; do tail -n 10 zz-test-insight.log; done`
 
+# 노드 서비스 중단
+
+노드검색
+`$ ps aux | grep node`
+
+노드킬
+`$ kill -9 PID넘버`
+
