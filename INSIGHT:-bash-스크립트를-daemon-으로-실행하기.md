@@ -35,6 +35,8 @@ https://stackoverflow.com/questions/19233529/run-bash-script-as-daemon?utm_mediu
 
 # 노드 서비스 중단
 
+https://stackoverflow.com/questions/10522532/stop-node-js-program-from-command-line?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa
+
 노드검색  
 `$ ps aux | grep node`
 
