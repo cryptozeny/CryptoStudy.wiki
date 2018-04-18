@@ -27,4 +27,42 @@ litecoin-0.15.1 버젼은 70015 이므로 고친다. [OK]
 >   `return util.scrypt(header);`  
 > };  
 
-일단 빌드 성공
+일단 빌드 성공 [OK]
+
+# 매직 넘버 수정
+
+`./networks.js`   
+`magic: hex('daa5bef9'),`
+
+안즈코인 매직넘버
+
+> 메인넷:		시마무라 우즈키
+> 159	pchMessageStart[0] = 0x9f
+> 38	pchMessageStart[1] = 0x26
+> 59	pchMessageStart[2] = 0x3b
+> 84	pchMessageStart[3] = 0x54
+
+> 테넷:		혼다 미오
+> 161	pchMessageStart[0] = 0xa1
+> 84	pchMessageStart[1] = 0x54
+> 58	pchMessageStart[2] = 0x3a
+> 87	pchMessageStart[3] = 0x57
+
+> 렉테스트: 	시부야 린 
+> 165	pchMessageStart[0] = 0xa5
+> 80	pchMessageStart[1] = 0x50
+> 56	pchMessageStart[2] = 0x38
+> 81	pchMessageStart[3] = 0x51
+
+즉 메인넷은 `9f263b54` 다음과 같다.  
+`magic: hex('9f263b54'),`
+
+# 어드레스버젼
+
+`./networks.js`
+`addressVersion: 81,`
+
+이것을 48(라코) 로 바꾼다.
+
+
+
