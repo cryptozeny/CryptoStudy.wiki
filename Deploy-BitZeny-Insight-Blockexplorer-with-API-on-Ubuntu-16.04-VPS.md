@@ -47,7 +47,7 @@ ifconfig | grep 'inet addr'
 # reboot
 ```
 
-### 호스트네임 변경: (옵션) 안해도된다. 하지만 토모에_마미로 변경해보자.
+### 호스트네임 변경: (옵션) 안해도된다. 하지만 `토모에_마미`로 변경해보자.
 
 ```bash
 # hostnamectl set-hostname TOMOE_MAMI && hostname
