@@ -189,24 +189,19 @@ $ nano ~/.bitzeny/bitzeny.conf
 ```
 
 다음을 작성하고 `ctrl + o` 및 `enter` 로 저장하고 `ctrl + x` 로 종료
-```bash
-#BitZeny configuration
-
+```conf
 server=1
 whitelist=127.0.0.1
 rpcallowip=127.0.0.1
-
 #txindex=1
 #addressindex=1
 #timestampindex=1
 #spentindex=1
 #zmqpubrawtx=tcp://127.0.0.1:29332
 #zmqpubhashblock=tcp://127.0.0.1:29332
-
 rpcallowip=127.0.0.1
 rpcuser=user
 rpcpassword=pass
-
 #uacomment=bitcore
 ```
 
