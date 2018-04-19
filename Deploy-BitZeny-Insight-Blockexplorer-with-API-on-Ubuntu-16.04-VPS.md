@@ -99,7 +99,7 @@ Is the information correct? [Y/n]
 # usermod -aG sudo KYUBEY
 ```
 
-사용자 변경: 실행하면 사용자 프롬프트가 rootd에서 KYUBEY로 변경된다.
+사용자 변경: 실행하면 사용자 프롬프트가 `root`에서 `KYUBEY`로 변경된다.
 
 ```
 # su - KYUBEY
