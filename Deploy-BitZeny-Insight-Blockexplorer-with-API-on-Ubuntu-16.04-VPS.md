@@ -434,6 +434,11 @@ $ cd && cd insight-ui-bitzeny
 $ INSIGHT_FORCE_RPC_SYNC=1 INSIGHT_PUBLIC_PATH=public BITCOIND_USER=user BITCOIND_PASS=pass INSIGHT_NETWORK=livenet INSIGHT_PORT=3000 node ../insight-api-bitzeny/insight.js
 ```
 
+만일 인사이트 접속이 안됐다면 인사이트를 강제로 리셋해본다 `.`의 유무에 주의한다. `insight-bitzeny` 및 `.insight-bitzeny` 다른폴더다.
+```bash
+$ rm -rf ~/.insight-bitzeny/
+```
+
 인사이트 웹 접속
 http://123.345.567.789:3000/
 
@@ -444,3 +449,35 @@ http://209.250.238.238:3000/
 
 비트제니 지갑이 아직 동기화되지 않았는데 인사이트에서는 싱크가 완료된것으로 나온다. 이것은 시간을 두고 기다려야 할것같다. >> TODO
 
+# 이슈해결
+
+다른 컴퓨터에 있는 동기화파일을 `rsync` 복사한다. 블록체인 데이터베이스는 `.bitzeny'폴더에 있으며 `block` 및 `chainstate`폴더에 그 정보가 담겨있다. 나머지 폴더는 지갑정보 및 개인키가 있으므로 절대 전송하면 안된다. `.bitzeny/blocks` 폴더는 약 2.4G 그리고 `.bitzeny/chainstate` 폴더는 약 1.2G로 총 3.6G의 크기다. 
+
+먼저 비트제니를 중지하고 싱크가 미완료된 현재 비트제니 블록체인 데이터를 이름을 바꿔 백업한다.
+
+```bash
+$ killall bitzenyd
+$ cd && cd .bitzeny
+$ mv blocks/ blocks.old/ && mv chainstate/ chainstate.old/
+```
+
+### `blocks` 폴더 복사
+새로운 터미널을 열고 비트제니 데이터베이스가 다운로드가 완료된 다른 컴퓨터로 새로 로그인한다. 이 컴퓨터사용자 이름은 `사야카`로 가정한다.
+
+```bash
+$ ssh SAYAKA@123.123.123.123
+$ cd && cd .bitzeny
+$ rsync -avzu -e 'ssh' blocks/ SAYAKA@123.123.123.123:~/.bitzeny/blocks/
+```
+
+다음과 같이 `큐베` >> `사야카` 전송이 완료되었다.
+```bash
+sent 1,545,388,569 bytes  received 3,430 bytes  2,548,049.46 bytes/sec
+total size is 2,305,182,777  speedup is 1.49
+```
+
+### `chainstate` 폴더 복사
+```bash
+$ cd && cd .bitzeny
+$ rsync -avzu -e 'ssh' chainstate/ SAYAKA@123.123.123.123:~/.bitzeny/chainstate/
+```
