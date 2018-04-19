@@ -6,13 +6,13 @@
 
 비트제니 인사이트 블록탐색기는 총 4개의 부분으로 이루어져 있다.
 
-1. **bitzeny**: 비트제니 코어월렛 클라이언트. RPC calls를 통해 insight의 블록체인 데이터를 싱크한다.
+1. **bitzeny**: 비트제니 코어월렛 클라이언트. `RPC calls`를 통해 `insight`의 블록체인 데이터를 싱크한다.
 <br/> https://github.com/cryptozeny/bitzeny
 
-2. **insight-api-bitzeny**: 인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분. 요구사항 `Node.js v0.10.48`
+2. **insight-api-bitzeny**: 인사이트는 `API`와 `UI` 부분이 분리되어있다. 이것은 `API`부분. 요구사항 `Node.js v0.10.48`
 <br/> https://github.com/cryptozeny/insight-api-bitzeny
 
-3. **insight-ui-bitzeny**: 인사이트의 UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다. 요구사항 `Node.js v0.10.48`
+3. **insight-ui-bitzeny**: 인사이트의 `UI`부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다. 요구사항 `Node.js v0.10.48`
 <br/> https://github.com/cryptozeny/insight-ui-bitzeny
 
 4. **bitcore-bitzeny**: API부분에서 동작한다. 비트제니 코어월렛과 통신한다.
