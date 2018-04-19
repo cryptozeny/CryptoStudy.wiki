@@ -520,6 +520,6 @@ $ touch insight-log.log
 실행권한 주고 로그를 기록하면서 실행하기
 ```ssh
 $ cd
-$ chmod +x startup-insight.sh
-$ setsid startup-insight.sh >insight-log.log 2>&1 < insight-log.log &
+$ chmod +x insight-startup.sh
+$ setsid insight-startup.sh >insight-log.log 2>&1 < insight-log.log &
 ```
