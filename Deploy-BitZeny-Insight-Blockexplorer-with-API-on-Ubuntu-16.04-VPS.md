@@ -506,7 +506,6 @@ $ nano insight-startup.sh
 다음을 작성한다
 ```bash
 #!/bin/bash
-cd
 cd insight-ui-bitzeny
 INSIGHT_FORCE_RPC_SYNC=1 INSIGHT_PUBLIC_PATH=public BITCOIND_USER=user BITCOIND_PASS=pass INSIGHT_NETWORK=livenet INSIGHT_PORT=3000 node ../insight-api-bitzeny/insight.js
 ```
@@ -521,5 +520,16 @@ $ touch insight-log.log
 ```ssh
 $ cd
 $ chmod +x insight-startup.sh
-$ setsid insight-startup.sh >insight-log.log 2>&1 < insight-log.log &
+$ setsid ~/insight-startup.sh > ~/insight-log.log 2>&1 < ~/insight-log.log &
+```
+
+### 데몬종료
+데몬 노드검색
+```
+$ ps aux | grep node
+```
+
+데몬 노드종료
+```
+$ kill -9 PID넘버
 ```
