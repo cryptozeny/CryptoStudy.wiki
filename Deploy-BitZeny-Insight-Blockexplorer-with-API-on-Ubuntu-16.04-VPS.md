@@ -533,3 +533,31 @@ $ ps aux | grep node
 ```
 $ kill -9 PID넘버
 ```
+
+# 현재이슈
+
+다음과 같이 `info: status: [NaN%]` 으로 출력됨
+
+```ssh
+~/insight-ui-bitzeny$ INSIGHT_FORCE_RPC_SYNC=1 INSIGHT_PUBLIC_PATH=public BITCOIND_USER=user BITCOIND_PASS=pass INSIGHT_NETWORK=livenet INSIGHT_PORT=3000 node ../insight-api-bitzeny/insight.js
+
+    ____           _       __    __     ___          _ 
+   /  _/___  _____(_)___ _/ /_  / /_   /   |  ____  (_)
+   / // __ \/ ___/ / __ `/ __ \/ __/  / /| | / __ \/ / 
+ _/ // / / (__  ) / /_/ / / / / /_   / ___ |/ /_/ / /  
+/___/_/ /_/____/_/\__, /_/ /_/\__/  /_/  |_/ .___/_/   
+                 /____/                   /_/           
+
+						v0.2.18
+
+info: insight server listening on port 3000 in development mode
+info: Bitcoin Core version  2000100
+info: Using RPC sync 
+info: Got 0 blocks in current DB, out of 0 block at bitcoind
+info: syncing from RPC (slow)
+info: Starting from:  000009f7e55e9e3b4781e22bd87a7cfa4acada9e4340d43ca738bf4e9fb8f5ce
+info: status: [NaN%]
+info: status: [NaN%]
+connecting to 127.0.0.1:9253
+connected to 127.0.0.1:9253
+```
