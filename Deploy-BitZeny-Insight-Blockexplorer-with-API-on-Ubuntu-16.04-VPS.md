@@ -472,7 +472,7 @@ $ cd && cd .bitzeny
 $ rsync -avzu -e 'ssh' blocks/ SAYAKA@123.123.123.123:~/.bitzeny/blocks/
 ```
 
-다음과 같이 `큐베` >> `사야카` 전송이 완료되었다.
+다음과 같이 `blocks` 폴더가 `큐베` >> `사야카` 전송이 완료되었다.
 ```bash
 sent 1,545,388,569 bytes  received 3,430 bytes  2,548,049.46 bytes/sec
 total size is 2,305,182,777  speedup is 1.49
@@ -483,3 +483,10 @@ total size is 2,305,182,777  speedup is 1.49
 $ cd && cd .bitzeny
 $ rsync -avzu -e 'ssh' chainstate/ SAYAKA@123.123.123.123:~/.bitzeny/chainstate/
 ```
+
+다음과 같이 `chainstate` 폴더가 `큐베` >> `사야카` 전송이 완료되었다.
+```ssh
+sent 810,961,321 bytes  received 11,356 bytes  4,371,820.36 bytes/sec
+total size is 1,218,343,935  speedup is 1.50
+```
+
