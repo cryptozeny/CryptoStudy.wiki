@@ -387,9 +387,10 @@ $ cd && cd insight-api-bitzeny && rm -r node_modules
 $ killall bitzenyd
 $ cd && ./bitzeny/src/bitzenyd -rpcport=19252 &
 $ cd && cd insight-api-bitzeny && node insight.js
+```
 
 다음과같이 출력되면 성공
-```bash
+```ssh
     ____           _       __    __     ___          _ 
    /  _/___  _____(_)___ _/ /_  / /_   /   |  ____  (_)
    / // __ \/ ___/ / __ `/ __ \/ __/  / /| | / __ \/ / 
