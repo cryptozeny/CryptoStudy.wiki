@@ -210,7 +210,12 @@ rpcpassword=pass
 #uacomment=bitcore
 ```
 
-중요한것은 `rpcuser` 및 `rpcpassword` 기억해 놓는다. `user` 및 `pass` 이다. 그런데 이것을 변경하면 api 작동을 안한다. 원인찾기 >> TODO
+중요한것은 `rpcuser` 및 `rpcpassword` 기억해 놓는다. `user` 및 `pass` 이다. 그런데 이것을 변경하면 api 작동을 안한다. 원인은 다음과같다.
+
+```ssh
+$ cat ~/insight-api-bitzeny/config/config.js | grep pass
+  pass: process.env.BITCOIND_PASS || 'pass',
+```
 
 ### 비트제니 종료후 재실행
 
@@ -490,3 +495,31 @@ sent 810,961,321 bytes  received 11,356 bytes  4,371,820.36 bytes/sec
 total size is 1,218,343,935  speedup is 1.50
 ```
 
+# 데몬으로 실행하기
+
+데몬으로 실행하면 터미널을 닫아도 계속 유지가된다. `sh` 스크립트를 만들고 `log` 파일을 만든다
+```ssh
+$ cd
+$ nano insight-startup.sh
+```
+
+다음을 작성한다
+```bash
+#!/bin/bash
+cd
+cd insight-ui-bitzeny
+INSIGHT_FORCE_RPC_SYNC=1 INSIGHT_PUBLIC_PATH=public BITCOIND_USER=user BITCOIND_PASS=pass INSIGHT_NETWORK=livenet INSIGHT_PORT=3000 node ../insight-api-bitzeny/insight.js
+```
+
+로그파일을 만든다
+```ssh
+$ cd
+$ touch insight-log.log
+```
+
+실행권한 주고 로그를 기록하면서 실행하기
+```ssh
+$ cd
+$ chmod +x startup-insight.sh
+$ setsid startup-insight.sh >insight-log.log 2>&1 < insight-log.log &
+```
