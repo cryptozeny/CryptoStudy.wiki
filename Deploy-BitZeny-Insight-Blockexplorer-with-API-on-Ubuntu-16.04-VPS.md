@@ -515,6 +515,7 @@ $ touch insight-log.log
 ```ssh
 $ cd
 $ chmod +x insight-startup.sh
+$ cd insight-ui-bitzeny
 $ setsid ~/insight-startup.sh > ~/insight-log.log 2>&1 < ~/insight-log.log &
 ```
 
