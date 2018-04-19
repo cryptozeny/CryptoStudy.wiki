@@ -131,20 +131,24 @@ VPS 설치는 끝났다. 다음으로 넘어간다.
 
 ### 클론
 
-홈폴더(`/home/KYUBEY`)를 작업폴더로 사용하겠다. 거기에 다운로드 하고 거기로 이동한다.
+홈폴더(`/home/KYUBEY`)를 작업폴더로 사용하겠다.
 
 ```bash
-$ cd
-$ git clone https://github.com/cryptozeny/bitzeny.git
-$ cd bitzeny
+$ cd && git clone https://github.com/cryptozeny/bitzeny.git
 ```
 
 ### 관련 디펜던시 설치
 
-비트제니의 디펜던시는 비트코인과 동일하다. 다음과 같이 설치한다.
+비트제니의 디펜던시는 비트코인과 동일하다. 다음과 같이 설치한다. [비트코인 빌드 설명서 참고](https://github.com/cryptozeny/CopyCoinStudy/blob/master/build-unix-%ED%95%9C%EA%B5%AD%EC%96%B4%EB%B2%88%EC%97%AD.md)
 
 ```bash
-$ sudo add-apt-repository ppa:bitcoin/bitcoin -y && sudo apt-get update -y && sudo apt-get install -y software-properties-common libdb4.8-dev libdb4.8++-dev build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-all-dev libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev && cd bitzeny && ./autogen.sh && ./configure && make
+$ sudo add-apt-repository ppa:bitcoin/bitcoin -y && sudo apt-get update -y && sudo apt-get install -y software-properties-common libdb4.8-dev libdb4.8++-dev build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-all-dev libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev
 ```
 
+### 비트제니 빌드
 
+빌드: 듀얼코어 및 쿼드코어는 `make -j2` 및 `make -j4` 옵션으로 더 빠르게 빌드가 가능하다. 일반적인 노트북 컴퓨터 기준으로 `약 15분` 정도 걸린다.
+
+```bash
+$ cd && cd bitzeny && ./autogen.sh && ./configure && make
+```
