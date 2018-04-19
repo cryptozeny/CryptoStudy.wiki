@@ -9,13 +9,13 @@
 1. **bitzeny**: 비트제니 코어월렛 클라이언트. RPC calls를 통해 insight의 블록체인 데이터를 싱크한다.
 <br/> https://github.com/cryptozeny/bitzeny
 
-2. **insight-api-bitzeny**: 인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분
+2. **insight-api-bitzeny**: 인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분. 요구사항 `Node.js v0.10.48`
 <br/> https://github.com/cryptozeny/insight-api-bitzeny
 
 3. **bitcore-bitzeny**: API부분에서 동작한다. 비트제니 코어월렛과 통신한다.
 <br/> https://github.com/cryptozeny/bitcore-bitzeny
 
-4. **insight-ui-bitzeny**: 인사이트의 UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다.
+4. **insight-ui-bitzeny**: 인사이트의 UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다. 요구사항 `Node.js v0.10.48`
 <br/> https://github.com/cryptozeny/insight-ui-bitzeny
 
 ***
@@ -233,17 +233,17 @@ cd && while sleep 1; do tail -n 15 ~/.bitzeny/debug.log; done
 
 연결된 노드를 확인해보자. 만약 기다려도 아무것도 뜨지 않는다면 무엇인가 잘못된 것이다.
 ```bash
-$ ./bitzeny/src/bitzeny-cli getpeerinfo
+$ cd && ./bitzeny/src/bitzeny-cli getpeerinfo
 ```
 
 현재까지 싱크된 블록을 확인하자. 싱크가 끝나기 전까지는 `0`으로 표시될것이다.
 ```bash
-$ ./bitzeny/src/bitzeny-cli getpeerinfo
+$ cd && ./bitzeny/src/bitzeny-cli getpeerinfo
 ```
 
 블록체인 데이터베이스 정보를 확인하자. 싱크가 끝나기 전까지는 `error code: -10` 출력되는것이 정상이다.
 ```bash
-$ ./bitzeny/src/bitzeny-cli getblocktemplate
+$ cd && ./bitzeny/src/bitzeny-cli getblocktemplate
 ```
 
 아마 다음과 같은 출력결과를 보일것이다. 현재 블록체인을 다운로드 중이다. 완료는 `약 3일` 정도 걸린다. 하지만 싱크가 완료되지 않아도 인사이트는 경고메세지와 함께 작동한다.
@@ -255,7 +255,119 @@ BitZeny is downloading blocks...
 
 이렇게 비트제니 설치는 마무리 되었다. 이제 인사이트 설치로 넘어간다.
 
-# 2. **insight-api-bitzeny**: 
-
-인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분
+# 2. 인사이트 API 설치
+**insight-api-bitzeny**: 인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분
 <br/> https://github.com/cryptozeny/insight-api-bitzeny
+
+인사이트는 API 및 UI 가 분리되어있다. API를 먼저 설치하고 UI로 넘어간다. 먼저 인사이트를 설치하기전에 `Node.js`를 설치한다. 이것은 자바스크립트로 이루어진 개발환경이다. 자세한사항은 다음을 참고: [INSIGHT: node.js v0.10.x 설치](https://github.com/cryptozeny/CopyCoinStudy/wiki/INSIGHT:-node.js-v0.10.x-%EC%84%A4%EC%B9%98) 
+
+### Node.js 설치
+
+인사이트 구축에 필요한 노드 버젼은 `v0.10.48`이다 이것은 구버젼이기 때문에 일반적인 방법으로는 설치가 불가능하다. 패키지 버젼 관리자인 NVM을 사용하여 해결한다.
+
+자세한 사항은 다음을 확인한다:
+[NVM GITHUB](https://github.com/creationix/nvm)
+[비트제니 개발자 노트](https://bitzeny.info/d/23-bitzeny-insight/27)
+
+노드 패키지관리자 NVM 설치
+```bash
+$ cd && curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.9/install.sh | bash 
+```
+
+NVM 설정
+```bash
+$ export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion 
+엔터를 한번 입력
+```
+
+NVM 설정 확인
+```bash
+$ tail -n 3 ~/.bashrc
+```
+
+다음과 같이 출력될 것이다.
+```bash
+fi
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
+
+NVM의 설치를 확인한다. `nvm` 이라는 메세지가 나오면 성공.
+```bash
+$ command -v nvm
+```
+
+NVM의 설치가 완료되었다. 다음으로 `NODE.JS v0.10.48` 설치로 넘어간다.
+
+### NODE.JS v0.10.48 설치
+
+설치가능한 버젼의 리스트를 확인
+```bash
+$ nvm ls-remote
+```
+
+설치
+```bash
+$ nvm install v0.10.48
+```
+
+설치확인
+```bash
+$ nvm ls
+```
+
+다음과 같이 출력된다. N/A 로 표시되는것은 이 버젼은 구버젼이고 지원이 만료된 버젼이라는 뜻이다. 추후 업데이트를 하는것이 좋겠다. >> TODO
+```npm
+->     v0.10.48
+default -> v0.10.48
+node -> stable (-> v0.10.48) (default)
+stable -> 0.10 (-> v0.10.48) (default)
+iojs -> N/A (default)
+lts/* -> lts/carbon (-> N/A)
+lts/argon -> v4.9.1 (-> N/A)
+lts/boron -> v6.14.1 (-> N/A)
+lts/carbon -> v8.11.1 (-> N/A)
+```
+
+버젼확인: 각각 node `v0.10.48` 및 npm `2.15.1`로 확인된다. 
+```bash
+$ node -v
+v0.10.48
+$ npm -v
+2.15.1
+```
+
+재부팅하고 다시 로그인한다. 비트제니도 재실행시킨다. 
+
+재부팅
+```bash
+$ sudo reboot
+```
+
+로그인
+```bash
+$ ssh KYUBEY@123.345.567.789
+```
+
+> 주의: 재부팅 할 경우엔 반드시 비트제니 `bitzenyd` 도 재실행 시킨다.
+
+비트제니 재실행
+```bash
+$ cd && cd bitzeny && ./src/bitzenyd -daemon && cd
+```
+
+비트제니 연결된 노드 재확인
+```bash
+$ cd && ./bitzeny/src/bitzeny-cli getpeerinfo
+```
+
+NODE.JS 설치가 완료되었다. 인사이트 설치로 넘어간다.
+
+### 인사이트 API 클론 및 설치
+```bash
+$ cd && git clone https://github.com/cryptozeny/insight-api-bitzeny.git && cd insight-api-bitzeny && npm install
+```
