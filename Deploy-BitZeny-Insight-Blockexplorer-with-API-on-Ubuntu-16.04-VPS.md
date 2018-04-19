@@ -12,11 +12,11 @@
 2. **insight-api-bitzeny**: 인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분. 요구사항 `Node.js v0.10.48`
 <br/> https://github.com/cryptozeny/insight-api-bitzeny
 
-3. **bitcore-bitzeny**: API부분에서 동작한다. 비트제니 코어월렛과 통신한다.
-<br/> https://github.com/cryptozeny/bitcore-bitzeny
-
-4. **insight-ui-bitzeny**: 인사이트의 UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다. 요구사항 `Node.js v0.10.48`
+3. **insight-ui-bitzeny**: 인사이트의 UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다. 요구사항 `Node.js v0.10.48`
 <br/> https://github.com/cryptozeny/insight-ui-bitzeny
+
+4. **bitcore-bitzeny**: API부분에서 동작한다. 비트제니 코어월렛과 통신한다.
+<br/> https://github.com/cryptozeny/bitcore-bitzeny
 
 ***
 
@@ -204,12 +204,12 @@ rpcallowip=127.0.0.1
 
 rpcallowip=127.0.0.1
 rpcuser=user
-rpcpassword=password
+rpcpassword=pass
 
 #uacomment=bitcore
 ```
 
-중요한것은 `rpcuser` 및 `rpcpassword` 기억해 놓는다. `user` 및 `password` 이다. 보안을 생각한다면 이것을 바꾸는것을 추천한다.
+중요한것은 `rpcuser` 및 `rpcpassword` 기억해 놓는다. `user` 및 `pass` 이다. 그런데 이것을 변경하면 api 작동을 안한다. 원인찾기 >> TODO
 
 ### 비트제니 종료후 재실행
 
@@ -367,7 +367,80 @@ $ cd && ./bitzeny/src/bitzeny-cli getpeerinfo
 
 NODE.JS 설치가 완료되었다. 인사이트 설치로 넘어간다.
 
-### 인사이트 API 클론 및 설치
+### 인사이트 API 클론 및 빌드
 ```bash
 $ cd && git clone https://github.com/cryptozeny/insight-api-bitzeny.git && cd insight-api-bitzeny && npm install
 ```
+수많은 `WARN`이 뜨겠지만 정상이다. 에러가 없었다면 빌드 및 설치가 성공했다.
+
+만약 `ERR`가 나온다면 문제가 생긴것이다. 다음으로 초기화 하고 문제를 해결하고 다시 시도한다.
+
+(옵셥) 빌드 초기화
+```bash
+$ cd && cd insight-api-bitzeny && rm -r node_modules
+```
+
+### API 테스트
+
+비트제니를 종료하고 RPC포트로 재시작하고 API 테스트
+```bash
+$ killall bitzenyd
+$ cd && ./bitzeny/src/bitzenyd -rpcport=19252 &
+$ cd && cd insight-api-bitzeny && node insight.js
+
+다음과같이 출력되면 성공
+```bash
+    ____           _       __    __     ___          _ 
+   /  _/___  _____(_)___ _/ /_  / /_   /   |  ____  (_)
+   / // __ \/ ___/ / __ `/ __ \/ __/  / /| | / __ \/ / 
+ _/ // / / (__  ) / /_/ / / / / /_   / ___ |/ /_/ / /  
+/___/_/ /_/____/_/\__, /_/ /_/\__/  /_/  |_/ .___/_/   
+                 /____/                   /_/           
+
+						v0.2.18
+
+info: insight server listening on port 3001 in development mode
+info: -------------------------------------------------------
+info: - Bitcoin Core version >0.10 only works with RPC sync -
+info: - Set the env variable INSIGHT_FORCE_RPC_SYNC = 1     -
+info: -------------------------------------------------------
+```
+
+# 3. 인사이트 UI 설치
+**insight-ui-bitzeny**: 인사이트의 UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다. 요구사항 `Node.js v0.10.48`
+<br/> https://github.com/cryptozeny/insight-ui-bitzeny
+
+### 인사이트 UI 클론 및 빌드
+```bash
+$ cd && git clone https://github.com/cryptozeny/insight-ui-bitzeny.git && cd insight-ui-bitzeny && npm install
+```
+
+에러가 없었다면 UI설치가 끝났다. 이제 인사이트를 작동시켜보자
+
+### 인사이트 실행
+
+비트제니를 종료하고 RPC포트로 재시작하고 API 테스트
+```bash
+$ killall bitzenyd
+$ cd && ./bitzeny/src/bitzenyd -rpcport=19252 -rpcport=9252 &
+
+인사이트 UI 폴더로 이동
+```bash
+$ cd && cd insight-ui-bitzeny 
+```
+
+인사이트 실행
+```bash
+$ INSIGHT_FORCE_RPC_SYNC=1 INSIGHT_PUBLIC_PATH=public BITCOIND_USER=user BITCOIND_PASS=pass INSIGHT_NETWORK=livenet INSIGHT_PORT=3000 node ../insight-api-bitzeny/insight.js
+```
+
+인사이트 웹 접속
+http://123.345.567.789:3000/
+
+예제페이지 접속
+http://209.250.238.238:3000/
+
+# 현재이슈
+
+비트제니 지갑이 아직 동기화되지 않았는데 인사이트에서는 싱크가 완료된것으로 나온다. 이것은 시간을 두고 기다려야 할것같다. >> TODO
+
