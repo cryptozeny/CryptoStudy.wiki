@@ -139,3 +139,12 @@ $ git clone https://github.com/cryptozeny/bitzeny.git
 $ cd bitzeny
 ```
 
+### 관련 디펜던시 설치
+
+비트제니의 디펜던시는 비트코인과 동일하다. 다음과 같이 설치한다.
+
+```bash
+$ sudo add-apt-repository ppa:bitcoin/bitcoin -y && sudo apt-get update -y && sudo apt-get install -y software-properties-common libdb4.8-dev libdb4.8++-dev build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-all-dev libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev && cd bitzeny && ./autogen.sh && ./configure && make
+```
+
+
