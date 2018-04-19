@@ -1,1 +1,65 @@
-# 방법
+# 목적
+
+[비트제니 인사이트 온라인 블록체인 탐색기](https://zeny.insight.monaco-ex.org/)를 구축한다. 어디서나 서버에 접속하여 현재블록 및 전송현황을 확인할수 있다. 또한 API를 활용하여 모바일지갑 서비스가 가능해진다.
+
+# 구성
+
+비트제니 인사이트 블록탐색기는 총 4개의 부분으로 이루어져 있다.
+
+1. **bitzeny**: 비트제니 코어월렛 클라이언트. RPC calls를 통해 insight를 싱크한다.
+<br/> https://github.com/cryptozeny/bitzeny
+
+2. **insight-api-bitzeny**: 인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분
+<br/> https://github.com/cryptozeny/insight-api-bitzeny
+
+3. **bitcore-bitzeny**: 비트제니 코어월렛과 통신하며 API부분과 연결된다.
+<br/> https://github.com/cryptozeny/bitcore-bitzeny
+
+4. **insight-ui-bitzeny**: UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다.
+<br/> https://github.com/cryptozeny/insight-ui-bitzeny
+
+***
+
+# VPS 접속 및 설치
+
+서버사이드에 설치하기위해 Ubuntu 16.04.4 VPS 를 사용한다. Vultr 혹은 Conoha에서 해보자. 하지만 [Vultr](https://www.vultr.com/?ref=7384336)를 추천한다. 레퍼럴 링크로 가입하면 보너스가 있다. 서버사양은 기본인 1cpu/2048ram/40ssd 정도면 가능하다.
+
+### 접속
+
+```bash
+$ ssh root@123.345.567.789
+```
+
+### 로케일 문제 해결: 
+한국어 로케일로 되어있어 전부 영어(en_US.UTF-8)로 변경
+
+```bash
+# export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale
+```
+
+### 호스트네임 변경: (옵션)  
+안해도된다. 하지만 토모에_마미로 변경해보자.
+
+```bash
+# hostnamectl set-hostname TOMOE_MAMI && hostname
+```
+
+호스트파일을 변경한다.
+```bash
+# nano /etc/hosts
+```
+
+다음과 같이 고친다.
+
+```bash
+127.0.0.1	localhost
+127.0.1.1	guest
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+
+127.0.0.1 TOMOE_MAMI
+::1       TOMOE_MAMI
+```
