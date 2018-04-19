@@ -2,6 +2,8 @@
 
 먼저 local 및 remote의 wallet 및 *coind 작동을 중지한다. 복사도중에 원본이 변화하기 때문에 중지시키는 것이 좋다.
 
+`blocks` 및 `chainstate` 두 개의 폴더를 복사한다.
+
 ***
 
 ### SCP
