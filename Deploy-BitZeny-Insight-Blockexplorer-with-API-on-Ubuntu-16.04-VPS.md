@@ -519,6 +519,11 @@ $ cd insight-ui-bitzeny
 $ setsid ~/insight-startup.sh > ~/insight-log.log 2>&1 < ~/insight-log.log &
 ```
 
+로그확인
+```ssh
+$ while sleep 1; do tail -n 10 ~/insight-log.log; done
+```
+
 ### 데몬종료
 데몬 노드검색
 ```
