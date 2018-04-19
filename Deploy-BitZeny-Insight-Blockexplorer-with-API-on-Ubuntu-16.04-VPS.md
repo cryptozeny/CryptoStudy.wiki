@@ -12,10 +12,10 @@
 2. **insight-api-bitzeny**: 인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분
 <br/> https://github.com/cryptozeny/insight-api-bitzeny
 
-3. **bitcore-bitzeny**: 비트제니 코어월렛과 통신하며 API부분과 연결된다.
+3. **bitcore-bitzeny**: API부분에서 동작한다. 비트제니 코어월렛과 통신한다.
 <br/> https://github.com/cryptozeny/bitcore-bitzeny
 
-4. **insight-ui-bitzeny**: UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다.
+4. **insight-ui-bitzeny**: 인사이트의 UI부분이다. 웹 프론트엔드쪽으로 [부트스트랩](http://bootstrapk.com/)으로 작성되었다.
 <br/> https://github.com/cryptozeny/insight-ui-bitzeny
 
 ***
