@@ -26,8 +26,13 @@
 
 ### 접속
 
+ssh로 접속한다
 ```bash
 $ ssh root@123.345.567.789
+```
+접속한 서버의 IP를 확인하기
+```bash
+ifconfig | grep 'inet addr'
 ```
 
 ### 로케일 문제 해결: 
@@ -168,3 +173,89 @@ $ make
 ```bash
 $ cd && cd bitzeny && ./src/bitzenyd -daemon
 ```
+
+다음과 같이 비트제니 서버 데몬이 실행된다.
+
+```bash
+BitZeny server starting
+```
+
+### 비트제니 설정
+
+인사이트 API를 사용하려면 `RPC calls`를 사용하기에 이것을 설정한다.
+```bash
+$ nano ~/.bitzeny/bitzeny.conf
+```
+
+다음을 작성하고 `ctrl + o` 및 `enter` 로 저장하고 `ctrl + x` 로 종료
+```bash
+#BitZeny configuration
+
+server=1
+whitelist=127.0.0.1
+rpcallowip=127.0.0.1
+
+#txindex=1
+#addressindex=1
+#timestampindex=1
+#spentindex=1
+#zmqpubrawtx=tcp://127.0.0.1:29332
+#zmqpubhashblock=tcp://127.0.0.1:29332
+
+rpcallowip=127.0.0.1
+rpcuser=user
+rpcpassword=password
+
+#uacomment=bitcore
+```
+
+중요한것은 `rpcuser` 및 `rpcpassword` 기억해 놓는다. `user` 및 `password` 이다. 보안을 생각한다면 이것을 바꾸는것을 추천한다.
+
+### 비트제니 종료후 재실행
+
+`bitzeny.conf`를 작성했으니 비트제니를 재실행 해야한다. 다음으로 종료한다.
+```bash
+$ killall bitzenyd
+```
+
+다음으로 재실행한다.
+```bash
+$ cd && cd bitzeny && ./src/bitzenyd -daemon
+```
+
+### 비트제니 작동확인
+
+다음으로 비트제니 디버그로그 `debug.log`를 확인한다. 1초 간격으로 로그파일의 마지막 15줄을 화면에 주기적으로 출력한다. 처음엔 에러가 많이 나는것이 정상이다.
+
+```bash
+cd && while sleep 1; do tail -n 15 ~/.bitzeny/debug.log; done
+```
+
+연결된 노드를 확인해보자. 만약 기다려도 아무것도 뜨지 않는다면 무엇인가 잘못된 것이다.
+```bash
+$ ./bitzeny/src/bitzeny-cli getpeerinfo
+```
+
+현재까지 싱크된 블록을 확인하자. 싱크가 끝나기 전까지는 `0`으로 표시될것이다.
+```bash
+$ ./bitzeny/src/bitzeny-cli getpeerinfo
+```
+
+블록체인 데이터베이스 정보를 확인하자. 싱크가 끝나기 전까지는 `error code: -10` 출력되는것이 정상이다.
+```bash
+$ ./bitzeny/src/bitzeny-cli getblocktemplate
+```
+
+아마 다음과 같은 출력결과를 보일것이다. 현재 블록체인을 다운로드 중이다. 완료는 `약 3일` 정도 걸린다. 하지만 싱크가 완료되지 않아도 인사이트는 경고메세지와 함께 작동한다.
+```bash
+error code: -10
+error message:
+BitZeny is downloading blocks...
+```
+
+이렇게 비트제니 설치는 마무리 되었다. 이제 인사이트 설치로 넘어간다.
+
+# 2. **insight-api-bitzeny**: 
+
+인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분
+<br/> https://github.com/cryptozeny/insight-api-bitzeny
