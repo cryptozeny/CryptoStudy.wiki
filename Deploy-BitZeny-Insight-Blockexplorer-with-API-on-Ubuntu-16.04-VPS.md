@@ -152,3 +152,12 @@ $ sudo add-apt-repository ppa:bitcoin/bitcoin -y && sudo apt-get update -y && su
 ```bash
 $ cd && cd bitzeny && ./autogen.sh && ./configure && make
 ```
+
+### 비트제니 실행
+
+서버사이드이기 때문에 QT GUI 없이 CLI 환경에서 진행한다. 실행하면 블록체인 데이터를 다운로드하는 싱크가 시작되며 약 3일 정도 소요된다. 계속 켜놓고 다음 작업을 계속한다.
+
+옵션 `-daemon` 을 사용하여 데몬으로 실행하고 다음작업이 가능하게 한다.
+```bash
+$ cd && cd bitzeny && ./src/bitzenyd -daemon
+```
