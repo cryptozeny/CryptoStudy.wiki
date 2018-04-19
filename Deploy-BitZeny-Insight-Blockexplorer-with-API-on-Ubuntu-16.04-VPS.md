@@ -6,7 +6,7 @@
 
 비트제니 인사이트 블록탐색기는 총 4개의 부분으로 이루어져 있다.
 
-1. **bitzeny**: 비트제니 코어월렛 클라이언트. RPC calls를 통해 insight를 싱크한다.
+1. **bitzeny**: 비트제니 코어월렛 클라이언트. RPC calls를 통해 insight의 블록체인 데이터를 싱크한다.
 <br/> https://github.com/cryptozeny/bitzeny
 
 2. **insight-api-bitzeny**: 인사이트는 API와 UI 부분이 분리되어있다. 이것은 API부분
@@ -37,6 +37,11 @@ $ ssh root@123.345.567.789
 # export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale
 ```
 
+적용하려면 재부팅한다
+```bash
+# reboot
+```
+
 ### 호스트네임 변경: (옵션)  
 안해도된다. 하지만 토모에_마미로 변경해보자.
 
@@ -63,3 +68,74 @@ ff02::2 ip6-allrouters
 127.0.0.1 TOMOE_MAMI
 ::1       TOMOE_MAMI
 ```
+### SUDO USER 추가:
+root를 사용하지 않고, 일반유저에 sudo 권한을 추가한다. 추천하는 방법이다.
+
+유저생성
+
+서버이름은 `토모에_마미`이기 때문에 사용자는 `큐베`로 해보겠다.
+
+```
+# adduser KYUBEY
+```
+
+다음과 같이 패스워드를 입력한다. 개인정보는 쓰지말자. 마지막에 Y 한다.
+```bash
+New password: 
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for KYUBEY
+Enter the new value, or press ENTER for the default
+	Full Name []: 
+	Room Number []: 
+	Work Phone []: 
+	Home Phone []: 
+	Other []: 
+Is the information correct? [Y/n]
+```
+
+유저권한 승급
+
+```
+# usermod -aG sudo KYUBEY
+```
+
+사용자 변경: 실행하면 사용자 프롬프트가 rootd에서 KYUBEY로 변경된다.
+
+```
+# su - KYUBEY
+```
+
+권한테스트
+
+```
+KYUBEY$ sudo ls -la /root
+```
+
+재부팅한다
+```bash
+$ sudo reboot
+```
+
+새로운유저(큐베)로 재로그인
+```bash
+$ ssh KYUBEY@123.345.567.789
+```
+
+VPS 설치는 끝났다. 다음으로 넘어간다.
+
+# 1. bitzeny 설치
+
+**bitzeny**: 비트제니 코어월렛 클라이언트. RPC calls를 통해 insight의 블록체인 데이터를 싱크한다.
+<br/> https://github.com/cryptozeny/bitzeny
+
+### 클론
+
+홈폴더(`/home/KYUBEY`)를 작업폴더로 사용하겠다. 거기에 다운로드 하고 거기로 이동한다.
+
+```bash
+$ cd
+$ git clone https://github.com/cryptozeny/bitzeny.git
+$ cd bitzeny
+```
+
