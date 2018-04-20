@@ -589,3 +589,24 @@ http://198.13.49.191:3000/
 테스트(독일서버)
 http://209.250.238.238:3000/
 
+# 트러블슈팅
+
+### Q: 인사이트 프로세스가 종료되며 접속이 불가능하다
+
+`bitzenyd` 블록체인 데이터베이스 싱크가 완료되었는지 확인해 본다. 다운로드가 완료되기 전까지는 인사이트가 불시에 종료될수 있다.
+
+테스트: `0`이 아닌 올바른 `block height`가 나온다면 싱크가 완료된것이다.
+```ssh
+$ ~/bitzeny/src/bitzeny-cli getblockcount
+```
+
+인사이트 하드리셋: `rm -rf`도 가능하지만, 안전사고를 막기위해 `mv`를 사용한다.
+```ssh
+$ mv ~/.insight-bitzeny/ ~/.insight-bitzeny-fail-2/
+```
+
+인사이트 재실행
+```ssh
+$ cd insight-ui-bitzeny/
+$ INSIGHT_FORCE_RPC_SYNC=1 INSIGHT_PUBLIC_PATH=public BITCOIND_USER=user BITCOIND_PASS=pass INSIGHT_NETWORK=livenet INSIGHT_PORT=3000 node ../insight-api-bitzeny/insight.js
+```
