@@ -572,6 +572,9 @@ connected to 127.0.0.1:9253
 $ ~/bitzeny/src/bitzeny-cli getblockcount
 1198981
 ```
+# 실행한모습
+![Insight BitZeny UI at First Lanch](https://github.com/cryptozeny/image/blob/master/Screenshot%20from%202018-04-20%2019-35-23.png?raw=true)
+
 
 # 디버깅
 
