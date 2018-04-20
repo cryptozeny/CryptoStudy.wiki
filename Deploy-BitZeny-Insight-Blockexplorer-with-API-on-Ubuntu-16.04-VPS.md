@@ -501,7 +501,6 @@ $ nano insight-startup.sh
 다음을 작성한다
 ```bash
 #!/bin/bash
-cd insight-ui-bitzeny
 INSIGHT_FORCE_RPC_SYNC=1 INSIGHT_PUBLIC_PATH=public BITCOIND_USER=user BITCOIND_PASS=pass INSIGHT_NETWORK=livenet INSIGHT_PORT=3000 node ../insight-api-bitzeny/insight.js
 ```
 
