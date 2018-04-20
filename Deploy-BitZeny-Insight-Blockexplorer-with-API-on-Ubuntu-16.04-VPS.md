@@ -437,8 +437,8 @@ $ INSIGHT_FORCE_RPC_SYNC=1 INSIGHT_PUBLIC_PATH=public BITCOIND_USER=user BITCOIN
 ```
 
 만일 인사이트 접속이 안됐다면 인사이트를 강제로 리셋해본다 `.`의 유무에 주의한다. `insight-bitzeny` 및 `.insight-bitzeny` 다른폴더다.
-```bash
-$ rm -rf ~/.insight-bitzeny/
+```ssh
+$ mv ~/.insight-bitzeny/ ~/.insight-bitzeny.fail-1/
 ```
 
 인사이트 웹 접속
