@@ -1,3 +1,8 @@
+# 기본조건
+`bitzeny core wallet`이 설치되어 있어야한다. 다음을 참고한다.
+https://github.com/cryptozeny/CopyCoinStudy/wiki/Deploy-BitZeny-Insight-Blockexplorer-with-API-on-Ubuntu-16.04-VPS
+
+# bitzenyd 설정
 `bitzeny.conf`를 생성한다.
 ```
 $ nano ~/.bitzeny/bitzeny.conf 
