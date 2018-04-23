@@ -254,6 +254,12 @@ error message:
 BitZeny is downloading blocks...
 ```
 
+비트제니 다운로드 현황을 확인하려면 다음을 실행한다. `약 3.4G`
+```
+$ cd && cd .bitzeny/ && du -hs
+3.4G
+```
+
 이렇게 비트제니 설치는 마무리 되었다. 이제 인사이트 설치로 넘어간다.
 
 # 2. 인사이트 API 설치
