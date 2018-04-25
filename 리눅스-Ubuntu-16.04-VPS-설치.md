@@ -15,7 +15,13 @@ https://www.digitalocean.com/community/questions/language-problem-on-ubuntu-14-0
 ```
 # export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale
 ```
- 
+
+확인
+```
+# cat /etc/default/locale
+LANGUAGE="en_US.UTF-8"
+LC_ALL="en_US.UTF-8"
+```
 
 ***
 
