@@ -6,9 +6,9 @@
 * 50gb SSD
 
 ## 소프트웨어 요구사항
-* `bitzenyd` z2.0.x 이상
-* Node.js v7+ : `v8.11.1`   (Latest LTS: Carbon): `v8.11.1 LTS` 버젼을 추천한다.
-* Redis key-value store v2.6+
+* BitZeny `z2.0.x` 이상
+* Node.js `v7` 이상 : `v8.11.1 LTS` 버젼을 추천한다.
+* Redis key-value store `v2.6` 이상: `Latest` 버젼을 추천한다.
 
 ## VPS 구축
 https://github.com/cryptozeny/CopyCoinStudy/wiki/%EB%A6%AC%EB%88%85%EC%8A%A4-Ubuntu-16.04-VPS-%EC%84%A4%EC%B9%98
