@@ -47,8 +47,13 @@ banlist.dat  chainstate/  debug.log          hashes/      peers.dat
 blocks/      db.log       fee_estimates.dat  mempool.dat  wallet.dat
 ```
 
-`another computer`에서 `server`로 `RSYNC`를 이용한 복사 `~/.bitzeny` 내부의 `blocks` 및 `chainstate` 폴더를 전송한다. `약 15분` 소요된다.
+원래 있던 'blocks' 및 'chainstate' 폴더를 지운다.
 ```ssh
-$ rsync -avzu -e 'ssh' ~/.bitzeny/blocks/ HOMURA@123.123.123.123:~/.bitzeny/blocks/
-$ rsync -avzu -e 'ssh' ~/.bitzeny/chainstate/ HOMURA@123.123.123.123:~/.bitzeny/chainstate/
+$ rm -r ~/.bitzeny/blocks/ && rm -r ~/.bitzeny/chainstate/
+```
+
+`ANOTHER COMPUTER`에서 `SERVER(123.123.123.123)` (사용자명 'HARUKA`)로 `RSYNC`를 이용한 복사. `~/.bitzeny` 내부의 `blocks` 및 `chainstate` 폴더를 전송한다. `약 15분` 소요된다.
+```ssh
+$ rsync -avzu -e 'ssh' ~/.bitzeny/blocks/ HARUKA@123.123.123.123:~/.bitzeny/blocks/
+$ rsync -avzu -e 'ssh' ~/.bitzeny/chainstate/ HARUKA@123.123.123.123:~/.bitzeny/chainstate/
 ```
