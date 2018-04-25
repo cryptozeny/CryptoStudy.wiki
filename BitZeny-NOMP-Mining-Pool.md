@@ -41,15 +41,15 @@ $ ~/bitzeny/src/bitzenyd -daemon && sleep 30 && killall bitzenyd
 ```
 
 `~/.bitzeny` 폴더를 확인해 본다.
-```ssh
+```bash
 $ l ~/.bitzeny/
 banlist.dat  chainstate/  debug.log          hashes/      peers.dat
 blocks/      db.log       fee_estimates.dat  mempool.dat  wallet.dat
 ```
 
-원래 있던 `blocks` 및 `chainstate` 폴더를 삭제.
-```ssh
-$ rm -r ~/.bitzeny/blocks/ && rm -r ~/.bitzeny/chainstate/
+원래 있던 `blocks` 및 `chainstate` 폴더를 ~~삭제~~다른이름으로 변경
+```bash
+$ mv ~/.bitzeny/blocks/ ~/.bitzeny/blocks.old/ && mv ~/.bitzeny/chainstate/ ~/.bitzeny/chainstate.old/
 ```
 
 `ANOTHER COMPUTER`에서 `SERVER(123.123.123.123)` (사용자명 `HARUKA`)로 `RSYNC`를 이용한 복사. `~/.bitzeny` 내부의 `blocks` 및 `chainstate` 폴더를 전송한다. `약 5분` 소요된다.
