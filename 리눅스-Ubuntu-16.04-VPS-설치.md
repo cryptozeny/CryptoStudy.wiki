@@ -62,6 +62,10 @@ Etc/UTC
 $ sudo timedatectl set-timezone Asia/Seoul
 ```
 
+```
+재부팅
+```
+
 ***
 
 # change hostname
