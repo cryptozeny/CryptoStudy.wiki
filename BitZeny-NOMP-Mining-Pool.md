@@ -219,7 +219,7 @@ $ ~/bitzeny/src/bitzeny-cli getaccountaddress ""
 http://www.zinntikumugai.com/2018/02/10/-4373-/
 
  * `false`(2행)를 `true`로 변경 
- * `서버에저장될비트제니지갑주소`는 `getaccountaddress ""`로 획득한 주소를 입력. 블록을 발견했을때 이 주소에 들어간 `ZNY`는 자동으로 분배되어 채굴자의 지갑으로 전송된다.
+ * `서버에 저장될 비트제니 지갑주소`는 `getaccountaddress ""`로 획득한 주소를 입력. 블록을 발견했을때 이 주소에 들어간 `ZNY`는 자동으로 분배되어 채굴자의 지갑으로 전송된다. `마이닝풀 운영자의 비트제니 지갑주소`는 운영자의 개인주소를 쓰는것이 좋다.
  * `"coin": "bitzeny.json"` 은 `~/zny-nomp/coins/bitzeny.json` 이다.
  * `"rewardRecipients"`는 수수료설정이다. 수수료를 징수하는 주소는 다르게 설정할수도 있다. 현재 `1.0%`로 설정
 ```
@@ -227,10 +227,10 @@ http://www.zinntikumugai.com/2018/02/10/-4373-/
     "enabled": true,
     "coin": "bitzeny.json",
 
-    "address": "서버에저장될비트제니지갑주소",
+    "address": "서버에 저장될 비트제니 지갑주소",
 
     "rewardRecipients": {
-        "서버에저장될비트제니지갑주소": 1.0
+        "마이닝풀 운영자의 비트제니 지갑주소": 1.0
     },
 
     "paymentProcessing": {
