@@ -31,7 +31,7 @@ $ ./autogen.sh && ./configure && make -j4
 
 ***
 
-#### 한번에
+#### 한번에: `1cpu 2048ram ssd` VPS에서 약 1시간 소요
 ```bash
-$ sudo add-apt-repository ppa:bitcoin/bitcoin -y && sudo apt-get update -y && sudo apt-get install -y software-properties-common libdb4.8-dev libdb4.8++-dev build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-all-dev libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev && cd && git clone https://github.com/bitcoin/bitcoin.git && cd bitcoin/ && git checkout v0.15.1 && ./autogen.sh && ./configure && make -j2 && make check
+$ sudo add-apt-repository ppa:bitcoin/bitcoin -y && sudo apt-get update -y && sudo apt-get install -y software-properties-common libdb4.8-dev libdb4.8++-dev build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils libboost-all-dev libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev && cd && git clone https://github.com/bitcoin/bitcoin.git && cd bitcoin/ && git checkout v0.15.1 && ./autogen.sh && ./configure && make && make check
 ```
