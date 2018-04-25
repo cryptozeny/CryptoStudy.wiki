@@ -255,44 +255,18 @@ http://www.zinntikumugai.com/2018/02/10/-4373-/
 $ cd ~/zny-nomp && node init.js
 ```
 
-다음과 같이 실행된다.
+마이닝풀 설정은 다음과같다.
 ```
-2018-04-26 06:28:48 [POSIX]	[Connection Limit] (Safe to ignore) POSIX module not installed and resource (connection) limit was not raised
-2018-04-26 06:28:48 [Master]	[CLI] CLI listening on port 17117
-2018-04-26 06:28:48 [PPLNT]	[bitzeny] TimeShare processing setup with redis (127.0.0.1:6379)
-2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny requireShielding: false
-2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny minConf: 10
-2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny payments txfee reserve: 0.0004
-2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny maxBlocksPerPayment: 3
-2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny PPLNT: false, time period: 0.51
-2018-04-26 06:28:48 [Website]	[Server] Website started on 0.0.0.0:8080
-2018-04-26 06:28:48 [Payments]	[bitzeny] Payment processing setup with daemon (username@127.0.0.1:9252) and redis (127.0.0.1:6379)
-2018-04-26 06:28:48 [Master]	[PoolSpawner] Spawned 1 pool(s) on 3 thread(s)
-2018-04-26 06:28:48 [Switching]	[Setup] (Thread 1) Loading last proxy state from redis
-2018-04-26 06:28:48 [Pool]	[bitzeny] (Thread 1) Share processing setup with redis (127.0.0.1:6379)
-2018-04-26 06:28:48 [Pool]	[bitzeny] (Thread 1) Stratum Pool Server Started for bitzeny [ZNY] {yescrypt}
-						Network Connected:	Mainnet
-						Detected Reward Type:	POW
-						Current Block Height:	1204182
-						Current Connect Peers:	8
-						Current Block Diff:	31087.109275648
-						Network Difficulty:	31941.141875460165
-						Network Hash Rate:	20.33 MH
-						Stratum Port(s):	3032
-						Pool Fee Percent:	1%
-						Block polling every:	500 ms
-2018-04-26 06:28:48 [Switching]	[Setup] (yescrypt) Setting proxy difficulties after pool start
-2018-04-26 06:28:49 [Switching]	[Setup] (Thread 2) Loading last proxy state from redis
-2018-04-26 06:28:49 [Pool]	[bitzeny] (Thread 2) Share processing setup with redis (127.0.0.1:6379)
-2018-04-26 06:28:49 [Pool]	[bitzeny] (Thread 2) Stratum Pool Server Started for bitzeny [ZNY] {yescrypt}
-2018-04-26 06:28:49 [Switching]	[Setup] (yescrypt) Setting proxy difficulties after pool start
-2018-04-26 06:28:49 [Switching]	[Setup] (Thread 3) Loading last proxy state from redis
-2018-04-26 06:28:49 [Pool]	[bitzeny] (Thread 3) Share processing setup with redis (127.0.0.1:6379)
-2018-04-26 06:28:49 [Pool]	[bitzeny] (Thread 3) Stratum Pool Server Started for bitzeny [ZNY] {yescrypt}
-2018-04-26 06:28:49 [Switching]	[Setup] (yescrypt) Setting proxy difficulties after pool start
-2018-04-26 06:29:22 [Pool]	[bitzeny] (Thread 3) Block notification via RPC polling
-2018-04-26 06:29:22 [Pool]	[bitzeny] (Thread 1) Block notification via RPC polling
-2018-04-26 06:29:23 [Pool]	[bitzeny] (Thread 2) Block notification via RPC polling
+Network Connected:	Mainnet
+Detected Reward Type:	POW
+Current Block Height:	1204182
+Current Connect Peers:	8
+Current Block Diff:	31087.109275648
+Network Difficulty:	31941.141875460165
+Network Hash Rate:	20.33 MH
+Stratum Port(s):	3032
+Pool Fee Percent:	1%
+Block polling every:	500 ms
 ```
 
 서버주소에서 `8080`포트로 연결이 가능하다.
