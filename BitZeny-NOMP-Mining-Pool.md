@@ -296,8 +296,24 @@ $ cd ~/zny-nomp && node init.js
 ```
 
 서버주소에서 `8080`포트로 연결이 가능하다.
-```
 http://163.44.165.174:8080/
+
+접속화면은 다음과 같다.
+![접속화면](https://github.com/cryptozeny/image/blob/master/zny-nomp%20-%20Chromium_008.png?raw=true)
+
+다음의 방법으로 채굴자가 마이닝풀에 접속한다.
+![마이닝풀 사용법](https://github.com/cryptozeny/image/blob/master/zny-nomp-conf.png?raw=true)
+
+## 마이닝 테스트
+마이닝풀에서 채굴을 하지말고, 다른 컴퓨터에서 실행하는것이 좋다. `WARN` CPU의 과열에 주의한다.
+
+cpuminer(kawaii) 설치
+```bash
+git clone https://github.com/cryptozeny/cpuminer.git && cd cpuminer/ && git checkout v2.6.0-kawaii && sudo apt-get install -y build-essential libcurl4-openssl-dev automake && ./autogen.sh && ./nomacro.pl && ./configure CFLAGS="-O3" && make
 ```
 
-![](https://github.com/cryptozeny/image/blob/master/zny-nomp%20-%20Chromium_008.png?raw=true)
+채굴하기: `Zq5xs4d2T6HCE7GF1qeiaxr2x77JveytBP`는 각자의 비트제니 주소로 바꾼다.
+```bash
+./minerd -o stratum+tcp://163.44.165.174:3032 -u Zq5xs4d2T6HCE7GF1qeiaxr2x77JveytBP
+```
+
