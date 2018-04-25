@@ -68,17 +68,26 @@ https://www.vultr.com/docs/how-to-change-your-hostname-on-ubuntu
 # hostnamectl set-hostname FUTABA_ANZU && hostname
 ```
 
-호스트네임 추가변경:
-
+`host`파일을 편집
 ```
-$ cat /etc/hosts
-
-  127.0.0.1	  localhost
-
-  127.0.1.1	  guest
+# nano /etc/hosts
 ```
 
-이 guest를 바꾼 호스트네임으로 바꾼다. 안바꾸면 경고가 자꾸 뜬다.
+다음과 같이 변경한다
+```
+127.0.0.1	localhost
+127.0.1.1	guest
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+
+127.0.0.1 FUTABA_ANZU
+::1       FUTABA_ANZU
+```
+
+재부팅
 
 ***
 
