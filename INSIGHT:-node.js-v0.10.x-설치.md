@@ -12,8 +12,8 @@ $ cd && curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.9/instal
 
 배쉬 로딩 및 컴플리션 설정
 
-```
-$ export NVM_DIR="$HOME/.nvm"
+```bash
+export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 ```
