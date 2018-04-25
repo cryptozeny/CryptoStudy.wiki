@@ -209,10 +209,10 @@ $ cat ~/zny-nomp/coins/bitzeny.json
 $ cd ~/zny-nomp/pool_configs && cp bitzeny_example.json bitzeny.json && nano bitzeny.json
 ```
 
-마이닝풀에서 코인이 저장될 주소를 발급한다. `서버에저장될비트제니지갑주소` 를 기록해 놓는다.
+마이닝풀에서 코인이 저장될 주소를 발급한다. `서버에 저장될 비트제니 지갑주소` 를 기록해 놓는다.
 ```
 $ ~/bitzeny/src/bitzeny-cli getaccountaddress ""
-서버에저장될비트제니지갑주소
+서버에 저장될 비트제니 지갑주소
 ```
 
 수정사항: 
@@ -244,8 +244,8 @@ http://www.zinntikumugai.com/2018/02/10/-4373-/
         "daemon": {
             "host": "127.0.0.1",
             "port": 9252,
-            "user": "알피씨유저네임",
-            "password": "알피씨패스워드"
+            "user": "RPC사용자이름",
+            "password": "RPC비밀번호"
         }
     },
 ```
@@ -303,6 +303,10 @@ http://163.44.165.174:8080/
 
 다음의 방법으로 채굴자가 마이닝풀에 접속한다.
 ![마이닝풀 사용법](https://github.com/cryptozeny/image/blob/master/zny-nomp-conf.png?raw=true)
+
+서버주소
+실리콘밸리 http://140.82.49.51:8080
+일본 http://163.44.165.174:8080
 
 ## 마이닝 테스트
 마이닝풀에서 채굴을 하지말고, 다른 컴퓨터에서 실행하는것이 좋다. `WARN` CPU의 과열에 주의한다.
