@@ -317,3 +317,8 @@ git clone https://github.com/cryptozeny/cpuminer.git && cd cpuminer/ && git chec
 ./minerd -o stratum+tcp://163.44.165.174:3032 -u Zq5xs4d2T6HCE7GF1qeiaxr2x77JveytBP
 ```
 
+다음과 같이 `(kawaii!!!)`가 출력되면 성공이다. 하지만 해시파워가 부족하여 실제로 블록을 발견한것은 아니다. 블록을 찾는것은 매우 많은 해시파워가 필요하다.
+```diff
++ [2018-04-26 06:50:30] accepted: 1/1 (100.00%), 0.88 khash/s (kawaii!!!)
+```
+
