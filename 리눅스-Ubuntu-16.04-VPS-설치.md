@@ -6,8 +6,16 @@ https://www.digitalocean.com/community/questions/language-problem-on-ubuntu-14-0
 해결방법
 
 ```
-# export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo LC_ALL="en_US.UTF-8"' >> /etc/default/locale
+# export LANGUAGE="en_US.UTF-8"
+# echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale
+# echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale
 ```
+
+한번에
+```
+# export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale
+```
+ 
 
 ***
 
