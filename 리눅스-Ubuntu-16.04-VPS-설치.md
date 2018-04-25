@@ -50,6 +50,20 @@ LC_ALL=en_US.UTF-8
 
 ***
 
+# timezone
+다음으로 현재 타임존을 확인한다.
+```ssh
+$ cat /etc/timezone 
+Etc/UTC
+```
+
+다음 커맨드로 `Seoul`로 바꾼다. 이것이 안맞으면 메세지에서 서울시간과 다르게 출력되어 혼란이 생긴다.
+```ssh
+$ sudo timedatectl set-timezone Asia/Seoul
+```
+
+***
+
 # change hostname
 https://www.vultr.com/docs/how-to-change-your-hostname-on-ubuntu
 
