@@ -1,4 +1,5 @@
 # locale
+한국어 로케일이 들어가서 에러가 난다. 중요한 에러는 아니지만 아무래도 신경쓰이므로 모두 `en_US.UTF-8`로 고친다.
 locale: Cannot set LC_ALL to default locale: No such file or directory
 
 https://www.digitalocean.com/community/questions/language-problem-on-ubuntu-14-04
@@ -25,7 +26,7 @@ LC_ALL="en_US.UTF-8"
 
 재부팅하거나 재로그인 한다.
 
-다시확인
+다시확인: 다음과 같이 모두 영어 `en_US.UTF-8`로 바뀌었다. 서버에서는 가급적 영어만 쓰자.
 ```
 # locale
 LANG=en_US.UTF-8
