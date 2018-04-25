@@ -270,17 +270,19 @@ Block polling every:	500 ms
 ```
 
 서버주소에서 `8080`포트로 연결이 가능하다.
-http://163.44.165.174:8080/
+
+실리콘밸리 
+http://140.82.49.51:8080
+
+일본 
+http://163.44.165.174:8080
+
 
 접속화면은 다음과 같다.
 ![접속화면](https://github.com/cryptozeny/image/blob/master/zny-nomp%20-%20Chromium_008.png?raw=true)
 
 다음의 방법으로 채굴자가 마이닝풀에 접속한다.
 ![마이닝풀 사용법](https://github.com/cryptozeny/image/blob/master/zny-nomp-conf.png?raw=true)
-
-서버주소
-실리콘밸리 http://140.82.49.51:8080
-일본 http://163.44.165.174:8080
 
 ## 마이닝 테스트
 마이닝풀에서 채굴을 하지말고, 다른 컴퓨터에서 실행하는것이 좋다. `WARN` CPU의 과열에 주의한다.
