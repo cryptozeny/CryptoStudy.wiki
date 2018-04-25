@@ -81,7 +81,7 @@ $ tail ~/.bitzeny/debug.log | grep progress=1
 $ nano ~/.bitzeny/bitzeny.conf
 ```
 
-다음을 입력
+다음을 입력 `WARN` `username` 및 `password`는 다른 강력한 암호로 바꾸는것이 좋다.
 ```
 server=1
 rpcuser=username 
@@ -92,6 +92,45 @@ rpcport=9252
 비트제니 종료후, 3초 딜레이후, 재시작
 ```
 $ killall bitzenyd && sleep 3 && ~/bitzeny/src/bitzenyd -daemon
+```
+
+## Redis 데이터베이스 다운로드 및 빌드
+```
+$ cd && wget http://download.redis.io/redis-stable.tar.gz && tar xvzf redis-stable.tar.gz && cd redis-stable && make
+```
+
+설치 `sudo` 권한이 필요하다 `총 2번` 입력한다.
+```
+$ cd ~/redis-stable && sudo make install && cd ~/redis-stable/utils && sudo ./install_server.sh
+```
+
+다음과 같이 물음에 `enter`를 입력하면 `default`로 설정된다. `Starting Redis server...` 메세지가 나오면 Redis 서버가 자동으로 시작된다.
+```ssh
+Welcome to the redis service installer
+This script will help you easily set up a running redis server
+
+Please select the redis port for this instance: [6379] 
+Selecting default: 6379
+Please select the redis config file name [/etc/redis/6379.conf] 
+Selected default - /etc/redis/6379.conf
+Please select the redis log file name [/var/log/redis_6379.log] 
+Selected default - /var/log/redis_6379.log
+Please select the data directory for this instance [/var/lib/redis/6379] 
+Selected default - /var/lib/redis/6379
+Please select the redis executable path [/usr/local/bin/redis-server] 
+Selected config:
+Port           : 6379
+Config file    : /etc/redis/6379.conf
+Log file       : /var/log/redis_6379.log
+Data dir       : /var/lib/redis/6379
+Executable     : /usr/local/bin/redis-server
+Cli Executable : /usr/local/bin/redis-cli
+Is this ok? Then press ENTER to go on or Ctrl-C to abort.
+Copied /tmp/6379.conf => /etc/init.d/redis_6379
+Installing service...
+Success!
+Starting Redis server...
+Installation successful!
 ```
 
 ## Node.js 설치
@@ -154,3 +193,111 @@ added 193 packages in 40.404s
 $ cd ~/zny-nomp && cp config_example.json config.json && sed -i 's/cryppit.com/123.123.123.123/g' ~/zny-nomp/config.json
 ```
 
+## `coins` 및 `pool_configs` 설정
+`name`은 변경가능
+```
+$ cat ~/zny-nomp/coins/bitzeny.json
+{
+    "name": "Bitzeny",
+    "symbol": "ZNY",
+    "algorithm": "yescrypt"
+}
+```
+
+마이닝풀 설정: `~/zny-nomp/pool_configs/bitzeny.json` 설정
+```
+$ cd ~/zny-nomp/pool_configs && cp bitzeny_example.json bitzeny.json && nano bitzeny.json
+```
+
+마이닝풀에서 코인이 저장될 주소를 발급한다. `서버에저장될비트제니지갑주소` 를 기록해 놓는다.
+```
+$ ~/bitzeny/src/bitzeny-cli getaccountaddress ""
+서버에저장될비트제니지갑주소
+```
+
+수정사항: 
+http://www.zinntikumugai.com/2018/02/10/-4373-/
+
+ * `false`(2행)를 `true`로 변경 
+ * `서버에저장될비트제니지갑주소`는 `getaccountaddress ""`로 획득한 주소를 입력. 블록을 발견했을때 이 주소에 들어간 `ZNY`는 자동으로 분배되어 채굴자의 지갑으로 전송된다.
+ * `"coin": "bitzeny.json"` 은 `~/zny-nomp/coins/bitzeny.json` 이다.
+ * `"rewardRecipients"`는 수수료설정이다. 수수료를 징수하는 주소는 다르게 설정할수도 있다. 현재 `1.0%`로 설정
+```
+{
+    "enabled": true,
+    "coin": "bitzeny.json",
+
+    "address": "서버에저장될비트제니지갑주소",
+
+    "rewardRecipients": {
+        "서버에저장될비트제니지갑주소": 1.0
+    },
+
+    "paymentProcessing": {
+        "minConf": 10,
+        "enabled": true,
+        "paymentMode": "prop",
+        "_comment_paymentMode":"prop, pplnt",
+        "paymentInterval": 120,
+        "minimumPayment": 0.1,
+        "maxBlocksPerPayment": 3,
+        "daemon": {
+            "host": "127.0.0.1",
+            "port": 9252,
+            "user": "알피씨유저네임",
+            "password": "알피씨패스워드"
+        }
+    },
+```
+
+## `zny-nomp` 실행
+```
+$ cd ~/zny-nomp && node init.js
+```
+
+다음과 같이 실행된다.
+```
+2018-04-26 06:28:48 [POSIX]	[Connection Limit] (Safe to ignore) POSIX module not installed and resource (connection) limit was not raised
+2018-04-26 06:28:48 [Master]	[CLI] CLI listening on port 17117
+2018-04-26 06:28:48 [PPLNT]	[bitzeny] TimeShare processing setup with redis (127.0.0.1:6379)
+2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny requireShielding: false
+2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny minConf: 10
+2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny payments txfee reserve: 0.0004
+2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny maxBlocksPerPayment: 3
+2018-04-26 06:28:48 [Payments]	[bitzeny] bitzeny PPLNT: false, time period: 0.51
+2018-04-26 06:28:48 [Website]	[Server] Website started on 0.0.0.0:8080
+2018-04-26 06:28:48 [Payments]	[bitzeny] Payment processing setup with daemon (username@127.0.0.1:9252) and redis (127.0.0.1:6379)
+2018-04-26 06:28:48 [Master]	[PoolSpawner] Spawned 1 pool(s) on 3 thread(s)
+2018-04-26 06:28:48 [Switching]	[Setup] (Thread 1) Loading last proxy state from redis
+2018-04-26 06:28:48 [Pool]	[bitzeny] (Thread 1) Share processing setup with redis (127.0.0.1:6379)
+2018-04-26 06:28:48 [Pool]	[bitzeny] (Thread 1) Stratum Pool Server Started for bitzeny [ZNY] {yescrypt}
+						Network Connected:	Mainnet
+						Detected Reward Type:	POW
+						Current Block Height:	1204182
+						Current Connect Peers:	8
+						Current Block Diff:	31087.109275648
+						Network Difficulty:	31941.141875460165
+						Network Hash Rate:	20.33 MH
+						Stratum Port(s):	3032
+						Pool Fee Percent:	1%
+						Block polling every:	500 ms
+2018-04-26 06:28:48 [Switching]	[Setup] (yescrypt) Setting proxy difficulties after pool start
+2018-04-26 06:28:49 [Switching]	[Setup] (Thread 2) Loading last proxy state from redis
+2018-04-26 06:28:49 [Pool]	[bitzeny] (Thread 2) Share processing setup with redis (127.0.0.1:6379)
+2018-04-26 06:28:49 [Pool]	[bitzeny] (Thread 2) Stratum Pool Server Started for bitzeny [ZNY] {yescrypt}
+2018-04-26 06:28:49 [Switching]	[Setup] (yescrypt) Setting proxy difficulties after pool start
+2018-04-26 06:28:49 [Switching]	[Setup] (Thread 3) Loading last proxy state from redis
+2018-04-26 06:28:49 [Pool]	[bitzeny] (Thread 3) Share processing setup with redis (127.0.0.1:6379)
+2018-04-26 06:28:49 [Pool]	[bitzeny] (Thread 3) Stratum Pool Server Started for bitzeny [ZNY] {yescrypt}
+2018-04-26 06:28:49 [Switching]	[Setup] (yescrypt) Setting proxy difficulties after pool start
+2018-04-26 06:29:22 [Pool]	[bitzeny] (Thread 3) Block notification via RPC polling
+2018-04-26 06:29:22 [Pool]	[bitzeny] (Thread 1) Block notification via RPC polling
+2018-04-26 06:29:23 [Pool]	[bitzeny] (Thread 2) Block notification via RPC polling
+```
+
+서버주소에서 `8080`포트로 연결이 가능하다.
+```
+http://163.44.165.174:8080/
+```
+
+![](https://github.com/cryptozeny/image/blob/master/zny-nomp%20-%20Chromium_008.png?raw=true)
