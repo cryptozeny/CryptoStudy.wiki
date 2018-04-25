@@ -23,6 +23,8 @@ LANGUAGE="en_US.UTF-8"
 LC_ALL="en_US.UTF-8"
 ```
 
+재부팅하거나 재로그인 한다.
+
 ***
 
 # change hostname
