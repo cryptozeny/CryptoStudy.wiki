@@ -14,14 +14,15 @@
 ***
 
 ### RSYNC
-추천하는 방법이다. 폴더복사가 가능하며 연결이 끊어져도 재개할수 있다.
+추천하는 방법이다. 폴더복사가 가능하며 연결이 끊어져도 재개할수 있다. `~/.bitzeny`폴더에 있는 `blocks` 및 `chainstate`폴더를 복사하면 된다. 다른폴더에는 `private key`가 있기때문에 `never` 보내면 안된다.
 
 `$ rsync -avz -e 'ssh' 이하동일`
 
 예를들면,
-
-`$ rsync -avz -e 'ssh' ~/야애니/4월신작/마도카720p+자막 크립토제니@호무라.서버.아이피.주소:~/야애니저장소/2018년명작/마도카720p+자막/`
-
+```
+$ rsync -avzu -e 'ssh' ~/.bitzeny/blocks/ HOMURA@123.123.123.123:~/.bitzeny/blocks/
+$ rsync -avzu -e 'ssh' ~/.bitzeny/chainstate/ HOMURA@123.123.123.123:~/.bitzeny/chainstate/
+```
 ***
 
 ### 참고
