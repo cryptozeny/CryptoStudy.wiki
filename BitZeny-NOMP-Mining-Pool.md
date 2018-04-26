@@ -326,6 +326,11 @@ ZszL6w9m8Y3FPaBgbckNHhREh14CnGrw1q
 2018-04-26 18:42:45 [Payments]	[bitzeny kawaii network] Sent 61.8746 to 1 miners; txid: bd9e65b4febd607d6ddacf24be841c10acfd3e3e57339ff3b720ae2f113de062
 ```
 
+채굴자에게 지급되는 수량은 99% - 마이닝풀에서 채굴자지갑으로 보내는 전송수수료가 포함된다. `FEE: 0.00000376 ZNY` 그러므로 채굴자가 얻게되는 보상은 `99 %` 가 아닌, `98.999993984 %` 가 된다.
+```
+61.8746 + 0.62539624 = 62.49999624 + 0.00000376 = 62.5
+```
+
 ## 마이닝풀 출력
 ![](https://github.com/cryptozeny/image/blob/master/Screenshot%20from%202018-04-26%2018-50-23.png?raw=true)
 http://140.82.49.51:8080/stats
