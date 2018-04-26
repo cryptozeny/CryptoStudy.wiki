@@ -59,9 +59,8 @@ $ rsync -avzu -e 'ssh' ~/.bitzeny/chainstate/ HARUKA@123.123.123.123:~/.bitzeny/
 ```
 
 다시 비트제니를 실행하고, 로그를 확인한다.
-```ssh
-$ ~/bitzeny/src/bitzenyd -daemon
-$ tail -f ~/.bitzeny/debug.log
+```bash
+$ ~/bitzeny/src/bitzenyd -daemon && tail -f ~/.bitzeny/debug.log
 ```
 
 `WARN` 다음과 같은 메세지가 나오면서 시간이 `약 30분` 정도 소요된다. 다운받은 블록데이터를 검증하는 과정이다. `Ctrl+C`로 종료되지 않는다. 기다리는 방법밖에 없다. 도저히 안되겠으면 `killall -9 bitzenyd`로 종료할수는 있지만 추천하지 않는다. 이럴경우 블록체인 데이터가 망가져 다시 다운로드 받아야 할수도 있다.
@@ -337,3 +336,36 @@ http://140.82.49.51:8080/stats
 
 ## 서버콘솔 출력
 ![](https://github.com/cryptozeny/image/blob/master/Screenshot%20from%202018-04-26%2019-01-04.png?raw=true)
+
+# 재부팅후 재실행
+## `bitzenyd` 재시작 및 `60 초` 후 `zny-nomp` 재시작
+```bash
+$ ~/bitzeny/src/bitzenyd -daemon 
+데몬이 실행되길 기다린다 시간이 오래 걸릴수 있다.
+$ cd ~/zny-nomp && node init.js &
+```
+
+## `log`파일을 남기고 실행하는 방법
+로그를 남기는 실행스크립트 만들기: 실행파일 `~/startup-zny-nomp.sh`를 만들고 로그는`~/zny-nomp.log`에 기록된다.
+```bash
+$ cd && echo '#!/bin/bash' >> startup-zny-nomp.sh && echo "node init.js" >> startup-zny-nomp.sh && cat startup-zny-nomp.sh && chmod +x startup-zny-nomp.sh
+$ cd && cd ~/zny-nomp && setsid ~/startup-zny-nomp.sh >~/zny-nomp.log 2>&1 < ~/zny-nomp.log &
+```
+
+로그확인
+```
+$ tail -f ~/zny-nomp.log
+```
+
+## (옵션) 종료
+node 종료
+```bash
+$ ps aux | grep node
+$ kill <PID번호>
+```
+
+bitzenyd 종료
+```bash
+$ ps aux | grep bitzenyd
+$ kill <PID번호>
+```
