@@ -36,7 +36,7 @@ $ sudo add-apt-repository ppa:bitcoin/bitcoin -y && sudo apt-get update -y && su
 https://github.com/cryptozeny/CopyCoinStudy/wiki/%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8-%EB%8D%B0%EC%9D%B4%ED%84%B0-local-to-remote-host
 
 먼저 `bitzenyd`를 실행시켜 `~/.bitzeny` 폴더 및 환경설정을 만든후, `30초` 뒤에 자동으로 강제종료시킨다.
-```ssh
+```bash
 $ ~/bitzeny/src/bitzenyd -daemon && sleep 30 && killall bitzenyd
 ```
 
@@ -53,7 +53,7 @@ $ mv ~/.bitzeny/blocks/ ~/.bitzeny/blocks.old/ && mv ~/.bitzeny/chainstate/ ~/.b
 ```
 
 `ANOTHER COMPUTER`에서 `SERVER(123.123.123.123)` (사용자명 `HARUKA`)로 `RSYNC`를 이용한 복사. `~/.bitzeny` 내부의 `blocks` 및 `chainstate` 폴더를 전송한다. `약 5분` 소요된다.
-```ssh
+```bash
 $ rsync -avzu -e 'ssh' ~/.bitzeny/blocks/ HARUKA@123.123.123.123:~/.bitzeny/blocks/
 $ rsync -avzu -e 'ssh' ~/.bitzeny/chainstate/ HARUKA@123.123.123.123:~/.bitzeny/chainstate/
 ```
@@ -104,7 +104,7 @@ $ cd ~/redis-stable && sudo make install && cd ~/redis-stable/utils && sudo ./in
 ```
 
 다음과 같이 물음에 `enter`를 입력하면 `default`로 설정된다. `Starting Redis server...` 메세지가 나오면 Redis 서버가 자동으로 시작된다.
-```ssh
+```bash
 Welcome to the redis service installer
 This script will help you easily set up a running redis server
 
@@ -160,7 +160,8 @@ v8.11.1
 ```
 
 ## `zny-nomp` 다운로드 및 설치
-```
+https://github.com/cryptozeny/zny-nomp.git
+```bash
 $ cd && git clone https://github.com/cryptozeny/zny-nomp.git && cd zny-nomp/ && git checkout master && npm update
 ```
 
