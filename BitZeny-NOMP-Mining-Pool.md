@@ -302,3 +302,33 @@ git clone https://github.com/cryptozeny/cpuminer.git && cd cpuminer/ && git chec
 + [2018-04-26 06:50:30] accepted: 1/1 (100.00%), 0.88 khash/s (kawaii!!!)
 ```
 
+# 마이닝풀 작동 및 출금 성공
+## 발견된 블럭 
+```
+Block #1204567
+BlockHash 000000017f93289d41020bfebe8a4e466b13f5ec93d8b9d8e17b79737b1d2ca2 
+```
+https://insight.bitzeny.jp/tx/bd9e65b4febd607d6ddacf24be841c10acfd3e3e57339ff3b720ae2f113de062
+
+ * ZtuKPEbKgrgS5eocx92t5C3WawaZ3kDUDP `62.5` ZNY 발견된 블럭
+ * ZtN5eCDrR9PsjpS4VyxXwMCuHj2PMeKsnD `0.62539624` ZNY 마이닝풀 수수료 `1%`
+ * Zq5xs4d2T6HCE7GF1qeiaxr2x77JveytBP `61.8746` ZNY 채굴자 지급 `99%`
+
+## 수수료 `1%`
+```bash
+$ ~/bitzeny/src/bitzeny-cli getaccountaddress "" && ~/bitzeny/src/bitzeny-cli getbalance
+ZszL6w9m8Y3FPaBgbckNHhREh14CnGrw1q
+0.62539624
+```
+
+## 채굴자 지급 `99%`
+```bash
+2018-04-26 18:42:45 [Payments]	[bitzeny kawaii network] Sent 61.8746 to 1 miners; txid: bd9e65b4febd607d6ddacf24be841c10acfd3e3e57339ff3b720ae2f113de062
+```
+
+## 마이닝풀 출력
+![](https://github.com/cryptozeny/image/blob/master/Screenshot%20from%202018-04-26%2018-50-23.png?raw=true)
+http://140.82.49.51:8080/stats
+
+## 서버콘솔 출력
+![](https://github.com/cryptozeny/image/blob/master/Screenshot%20from%202018-04-26%2019-01-04.png?raw=true)
