@@ -167,10 +167,11 @@ v8.11.1
 ## `zny-nomp` 다운로드 및 설치
 https://github.com/cryptozeny/zny-nomp.git
 
+`master`브랜치가 웹사이트가 매우 느려지는 문제가 있다. `fix-slow_website`브랜치를 참조한다.
 ```bash
 $ cd && sudo apt-get install -y build-essential libsodium-dev 
 $ cd && git clone https://github.com/cryptozeny/zny-nomp.git 
-$ cd && cd zny-nomp && git checkout master
+$ cd && cd zny-nomp && git checkout fix-slow_website
 ```
 
 설치: `--build-from-source`를 반드시 한다. 이것이 없으면 에러가 난다. 다음에 설명.
