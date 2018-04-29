@@ -98,6 +98,11 @@ $ killall bitzenyd && sleep 3 && ~/bitzeny/src/bitzenyd -daemon
 $ cd && wget http://download.redis.io/redis-stable.tar.gz && tar xvzf redis-stable.tar.gz && cd redis-stable && make
 ```
 
+(옵션) Redis TEST: `약 5분`정도 걸린다.
+```
+$ sudo apt-get install -y build-essential tcl && make test
+``` 
+
 설치 `sudo` 권한이 필요하다 `총 2번` 입력한다.
 ```
 $ cd ~/redis-stable && sudo make install && cd ~/redis-stable/utils && sudo ./install_server.sh
