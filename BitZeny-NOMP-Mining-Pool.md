@@ -161,9 +161,8 @@ v8.11.1
 
 ## `zny-nomp` 다운로드 및 설치
 https://github.com/cryptozeny/zny-nomp.git
-```bash
+
 $ cd && sudo apt-get install -y build-essential libsodium-dev && git clone https://github.com/cryptozeny/zny-nomp.git && cd zny-nomp/ && git checkout master && npm update && npm install
-```
 
 다음과 같이 성공
 ```
