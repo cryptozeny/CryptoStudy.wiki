@@ -170,7 +170,18 @@ https://github.com/cryptozeny/zny-nomp.git
 ```bash
 $ cd && sudo apt-get install -y build-essential libsodium-dev 
 $ cd && git clone https://github.com/cryptozeny/zny-nomp.git 
-$ cd && cd zny-nomp && git checkout master && npm update && npm install
+$ cd && cd zny-nomp && git checkout master
+```
+
+설치: `--build-from-source`를 반드시 한다. 이것이 없으면 에러가 난다. 다음에 설명.
+```bash
+$ npm update --build-from-source && npm install --build-from-source
+```
+
+`--build-from-source` 를 쓰지않으면 이와같은 에러가 난다. 하지만 작동은 된다.
+```js
+node-pre-gyp ERR! Tried to download(403): https://rvagg-node.s3-us-west-2.amazonaws.com/bignum/v0.12.5/bignum-v0.12.5-node-v57-linux-x64.tar.gz 
+node-pre-gyp ERR! Pre-built binaries not found for bignum@0.12.5 and node@8.11.1 (node-v57 ABI, glibc) (falling back to source compile with node-gyp) 
 ```
 
 다음과 같이 성공
