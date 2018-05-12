@@ -89,12 +89,12 @@ LANGUAGE="en_US.UTF-8"
 LC_ALL="en_US.UTF-8"
 ```
 
-## CPUMINER 설치
+## CPUMINER 설치 (KAWAII 버젼: CPU 온도체크 가능)
 
 홈폴더로 이동하고 소스 다운로드
 ```
 $ cd
-$ git clone https://github.com/macchky/cpuminer.git
+$ git clone https://github.com/macchky/cpuminer.git && git checkout v2.6.0-kawaii
 ```
 
 디펜던시 설치
@@ -105,12 +105,17 @@ $ sudo apt-get install build-essential libcurl4-openssl-dev automake
 폴더로 이동하여 빌드
 ```
 $ cd && cd cpuminer
-$ ./autogen.sh && ./nomacro.pl && ./configure CFLAGS="-O3" && make
+$ ./autogen.sh && ./nomacro.pl && ./configure CFLAGS="-O3" && make -j8
 ```
 
-실행
+온도체크기능 활성화: 10초에 한번씩 CPU 온도를 콘솔에 출력한다.
 ```
-$ ./minerd
+$ cd && cd cpuminer/sensor/ && chmod +x lm-sensor.sh
+```
+
+채굴실행: 마이닝풀주소`stratum+tcp://bitzeny.bluepool.info:3330` 및 본인지갑주소`Zq5xs4d2T6HCE7GF1qeiaxr2x77JveytBP`는 각자의 상황에 맞게 변경해야한다. `-t 8` 옵션은 옥타코어 8코어를 모두 다 사용하는것이다. 온도가 너무 높다면 이것을 조절하는것이 좋다. 온도는 80도가 넘으면 나쁘고, 75도는 견딜수 있고, 70도 미만이 좋다. 
+```
+$ cd && ./cpuminer/minerd -a yescrypt -o stratum+tcp://bitzeny.bluepool.info:3330 -u Zq5xs4d2T6HCE7GF1qeiaxr2x77JveytBP -t 8 | ./cpuminer/sensor/lm-sensor.sh
 ```
 
 ## (옵션) SD CARD 복사하기
