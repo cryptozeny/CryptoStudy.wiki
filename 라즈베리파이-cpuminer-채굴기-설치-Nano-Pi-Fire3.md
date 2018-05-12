@@ -118,6 +118,12 @@ $ cd && cd cpuminer/sensor/ && chmod +x lm-sensor.sh
 $ cd && ./cpuminer/minerd -a yescrypt -o stratum+tcp://bitzeny.bluepool.info:3330 -u Zq5xs4d2T6HCE7GF1qeiaxr2x77JveytBP -t 8 | ./cpuminer/sensor/lm-sensor.sh
 ```
 
+다음과같이 채굴성공메세지 `kawaii!!!` 와함께 온도가 출력된다.
+```
+[2018-05-12 22:34:49] accepted: 1/1 (100.00%), 0.06 khash/s (kawaii!!!)
+rPI Temperature = 68.0   C
+```
+
 ## (옵션) SD CARD 복사하기
 
 채굴기가 여러대일경우 sd카드를 복사하여 쉽게 복제가 가능하다. 번호: 일반적으로 b = sdb
