@@ -45,10 +45,7 @@ $ sudo unattended-upgrades -d
 $ sudo npi-config
 ```
 
- * **Hostname**: 기본이 NanoPiFire3 인데 마음에 드는걸로 바꾼다. 호스트네임을 바꾼 후로는 ip 주소 대신에 다음과 같이 ssh 접속이 가능하다. 물론 로컬네트워크에서만 가능.
-```
-$ ssh pi@바꾼호스트네임
-```
+ * **Hostname**: 기본이 NanoPiFire3 인데 마음에 드는걸로 바꾼다. 호스트네임을 바꾼 후로는 ip 주소 대신에 다음과 같이 ssh 접속이 가능하다. 물론 로컬네트워크에서만 가능. `$ ssh pi@바꾼호스트네임` 으로 접속이 가능하다.
 
  * **Password**: 안바꿔도 무방하지만 보안을 위해
 
