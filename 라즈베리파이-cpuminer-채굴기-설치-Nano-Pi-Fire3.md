@@ -6,38 +6,56 @@ http://wiki.friendlyarm.com/wiki/index.php/NanoPi_Fire3
 
 ## 디스크이미지 만들기
 
-반드시 64비트 이미지를 사용한다. 필자가 사용한 이미지는 이것
+채굴속도 때문에 64비트 이미지를 추천한다. 필자가 사용한 이미지는 이것
 
-`s5p6818-friendly-core-xenial-4.4-arm64-20180324.img.zip`
+```
+s5p6818-friendly-core-xenial-4.4-arm64-20180324.img.zip
+```
 
 ## 접속
 
+```
 사용자이름 pi 
 비밀번호 pi 
+```
 
-`$ ssh pi@192.168.x.x`
+```
+$ ssh pi@192.168.x.x
+```
 
 ## 부팅후 필수
 
 ### 업데이트
 
-`$ sudo apt-get update` (업그레이드는 굳이 하지 않는다)
+`upgrade`는 굳이 안해도 될것같다.
+```
+$ sudo apt-get update
+```
 
 ### 배쉬 오토컴플리션 설치 (기본인데 없다...)
 
-`$ sudo apt-get install bash-completion`
+```
+$ sudo apt-get install bash-completion
+```
 
 로그아웃 후 재로그인 하면 작동한다.
 
-### 보안업데이트 자동설정  (-d 은 자세하게 출력하는 옵션)
+### (옵션) 보안업데이트 자동설정  (-d 은 자세하게 출력하는 옵션)
 
-`$ sudo apt-get install unattended-upgrades`
+```
+$ sudo apt-get install unattended-upgrades
+```
 
-`$ sudo unattended-upgrades -d` (오래걸린다 10분 정도)
+```
+$ sudo unattended-upgrades -d
+``` 
+(오래걸린다 10분 정도)
 
 ### 설정
 
-`$ sudo npi-config`
+```
+$ sudo npi-config
+```
 
 #### 설정에서 바꿀것
 
@@ -72,23 +90,26 @@ http://wiki.friendlyarm.com/wiki/index.php/NanoPi_Fire3
 
 다음과 같이 해결한다.
 
-`$ sudo su`
-
-`# export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale`
-
-`# exit`
-
+```
+$ sudo su
+# export LANGUAGE="en_US.UTF-8" && echo 'LANGUAGE="en_US.UTF-8"' >> /etc/default/locale && echo 'LC_ALL="en_US.UTF-8"' >> /etc/default/locale
+# exit
+```
 재부팅 한다.
 
 ### cpuminer 다운로드
 
 #### 홈폴더로 이동
 
-`$ cd`
+```
+$ cd
+```
 
 #### 소스 다운로드
 
-`$ git clone https://github.com/macchky/cpuminer.git`
+```
+$ git clone https://github.com/macchky/cpuminer.git
+```
 
 #### 디펜던시 설치
 
