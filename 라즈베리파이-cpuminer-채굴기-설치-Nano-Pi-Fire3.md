@@ -20,39 +20,34 @@ s5p6818-friendly-core-xenial-4.4-arm64-20180324.img.zip
 $ ssh pi@192.168.x.x
 ```
 
-### 부팅후 할일
-#### 업데이트
+### 업데이트
 `upgrade`는 굳이 안해도 될것같다.
 ```
 $ sudo apt-get update
 ```
 
-#### 배쉬 오토컴플리션 설치 (기본인데 없다...)
+### (옵션) 배쉬 오토컴플리션 설치
 ```
 $ sudo apt-get install bash-completion
 ```
 로그아웃 후 재로그인 하면 작동한다.
 
-#### (옵션) 보안업데이트 자동설정  (-d 은 자세하게 출력하는 옵션)
+### 홈폴더 `permission`설정
+최초설정이 잘못되있다. 수정한다. `~/` 주의한다. `/home/pi/`와 같다.
 ```
-$ sudo apt-get install unattended-upgrades
-$ sudo unattended-upgrades -d
-``` 
-(오래걸린다 10분 정도)
+$ cd && cd ..
+$ sudo chown -R pi:pi ~/
+```
 
-#### 설정
+### 기본설정
 ```
 $ sudo npi-config
 ```
-
  * **Hostname**: 기본이 NanoPiFire3 인데 마음에 드는걸로 바꾼다. 호스트네임을 바꾼 후로는 ip 주소 대신에 다음과 같이 ssh 접속이 가능하다. 물론 로컬네트워크에서만 가능. `$ ssh pi@바꾼호스트네임` 으로 접속이 가능하다.
-
  * **Password**: 안바꿔도 무방하지만 보안을 위해
-
  * **Change Timezone**: 안바꾸면 채굴할때 시간이 안맞게 나온다.
 
 ### 로케일문제
-
 다음과 같은 경고가 발생한다. 에러는 아니고 단순 알림이니 안심하자.
 
 ```bash
