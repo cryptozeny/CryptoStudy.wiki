@@ -40,6 +40,7 @@ $ ./autogen.sh && ./configure && make -j4
 
 #### 한번에: `bitcoin v0.15.1` 설치. `1cpu 2048ram ssd` VPS에서 `약 45분` 소요
 
+```bash
 sudo add-apt-repository ppa:bitcoin/bitcoin -y && \
 sudo apt-get update -y && \
 sudo apt-get install -y \
@@ -52,6 +53,7 @@ git checkout v0.15.1 && \
 ./configure && \
 make && \
 make check
+```
 
 #### 한번에: `bitzeny z2.0.x` 설치
 
