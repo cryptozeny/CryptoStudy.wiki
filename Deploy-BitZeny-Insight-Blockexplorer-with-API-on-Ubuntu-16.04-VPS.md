@@ -382,6 +382,11 @@ $ cd && git clone https://github.com/cryptozeny/insight-api-bitzeny.git && cd in
 
 만약 `ERR`가 나온다면 문제가 생긴것이다. 다음으로 초기화 하고 문제를 해결하고 다시 시도한다.
 
+`package.json`파일에서 `winston 2.4.1` 확인. 3.0이상이면 안됨
+```
+cat node_modules/winston/package.json | grep winston
+```
+
 (옵셥) 빌드 초기화
 ```bash
 $ cd && cd insight-api-bitzeny && rm -r node_modules
