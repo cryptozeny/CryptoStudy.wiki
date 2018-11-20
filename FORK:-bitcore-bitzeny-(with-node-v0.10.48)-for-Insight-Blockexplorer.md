@@ -75,7 +75,19 @@ addressVersion: 81,
 이것을 `48` (라이트코인) 로 바꾼다.
 
 # 해시 바꾸기: 비트제니 >> 안즈코인  
-  
+
+뒤집기:  
+https://unix.stackexchange.com/questions/321860/reverse-a-hexadecimal-number-in-bash
+
+뒤집기방법:
+```bash
+$ echo 0005ab1f82e540826c218b634f82a99e292913303747244685d561d90bc06de5|fold -w2|tac|tr -d "\n"
+e56dc00bd961d58546244737301329299ea9824f638b216c8240e5821fab0500
+
+0005ab1f82e540826c218b634f82a99e292913303747244685d561d90bc06de5 (원본)
+e56dc00bd961d58546244737301329299ea9824f638b216c8240e5821fab0500 (뒤집힘)
+```
+
 제네시스  
 `BD3BE3716492DCE0CDEBF1B5D9D6E41A0D397F0FED7F8CEAF190936BB34CCCAB`  
 뒤집기  
