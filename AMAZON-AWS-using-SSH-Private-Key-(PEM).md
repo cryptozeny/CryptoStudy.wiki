@@ -15,3 +15,10 @@ $ ssh -i /알맞은/경로/비밀열쇄.pem 마도카@호무라.월드
 ```
 
 이렇게 로그인 한다. 사용자명=마도카, 서버명=호무라.월드
+
+
+
+scp
+```
+scp -r -i ~/mypem.pem /home/ak/.sugarchain/testnet4/chainstate/ ubuntu@ec123.ap-northeast-2.compute.amazonaws.com:~/chainstate/
+```
