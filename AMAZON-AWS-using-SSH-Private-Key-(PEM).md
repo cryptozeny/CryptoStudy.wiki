@@ -20,5 +20,10 @@ $ ssh -i /알맞은/경로/비밀열쇄.pem 마도카@호무라.월드
 
 scp
 ```
-scp -r -i ~/mypem.pem /home/ak/.sugarchain/testnet4/chainstate/ ubuntu@ec123.ap-northeast-2.compute.amazonaws.com:~/chainstate/
+scp -r -i ~/mypem.pem /home/$USER/.sugarchain/testnet4/chainstate/ ubuntu@amazonaws.com:~/chainstate/
+```
+
+rsync
+```
+rsync -avzu -e "ssh -i ~/mypem.pem" /home/$USER/.sugarchain/testnet4/chainstate/ ubuntu@amazonaws.com:~/chainstate/
 ```
